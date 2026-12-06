@@ -1,0 +1,5 @@
+{"type":"session_meta","timestamp":100000,"payload":{"id":"run1","timestamp":100000,"cwd":"/work/demo-project","source":"exec","cli_version":"0.160.0","model_provider":"openai"}}
+{"type":"turn_context","timestamp":100000,"payload":{"cwd":"/work/demo-project","model":"gpt-fixture","model_provider":"openai"}}
+{"type":"response_item","timestamp":100000,"payload":{"role":"user","content":[{"type":"input_text","text":"Build the Demo report\nPrivate body"}]}}
+{"type":"event_msg","timestamp":100000,"payload":{"type":"task_started","started_at":100000}}
+{"type":"response_item","timestamp":100000,"payload":{"type":"function_call","call_id":"call-1","name":"exec_command","arguments":"{\"cmd\":\"ls\"}"}}

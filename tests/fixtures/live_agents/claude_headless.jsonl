@@ -1,0 +1,2 @@
+{"type":"user","timestamp":100000,"sessionId":"headless","cwd":"/work/demo-project","message":{"role":"user","content":"Review the Demo report\nPrivate body"}}
+{"type":"assistant","timestamp":100000,"sessionId":"headless","cwd":"/work/demo-project","message":{"role":"assistant","model":"claude-fixture","content":[{"type":"text","text":"Private body"},{"type":"tool_use","id":"call-h1","name":"Read","input":{"file_path":"/work/demo-project/report.md"}}]}}

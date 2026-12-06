@@ -1,0 +1,14 @@
+[Unit]
+Description=Brain local data server
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/brain --server-only
+Restart=on-failure
+Nice=10
+# Graph construction needs a short CPU burst; Nice keeps interactive work preferred.
+CPUQuota=100%
+
+[Install]
+WantedBy=default.target

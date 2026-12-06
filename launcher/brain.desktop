@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Brain
+Comment=Explore live agent and file activity
+Exec=brain
+Icon=applications-science
+Terminal=false
+Categories=Development;

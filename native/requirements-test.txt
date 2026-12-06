@@ -1,0 +1,5 @@
+# Install into the interpreter used by: python3 -m pytest native/tests -q
+moderngl>=5.13
+numpy
+pyglet>=2
+pytest

@@ -1,0 +1,3314 @@
+{
+  "ts": 1796100000.0,
+  "unreal_test_running": false,
+  "clusters": [
+    {
+      "id": "vault",
+      "label": "notes",
+      "kind": "vault",
+      "anchor": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "alpha",
+      "label": "alpha",
+      "kind": "project",
+      "anchor": [
+        -2.4,
+        0.05,
+        1.4
+      ]
+    },
+    {
+      "id": "beta",
+      "label": "beta",
+      "kind": "project",
+      "anchor": [
+        2.2,
+        -0.04,
+        -1.8
+      ]
+    },
+    {
+      "id": "gamma",
+      "label": "gamma",
+      "kind": "project",
+      "anchor": [
+        1.8,
+        0.03,
+        2.3
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "/workspace/notes/index.md",
+      "label": "index.md",
+      "cluster": "vault",
+      "deg": 8
+    },
+    {
+      "id": "/workspace/notes/note_001.md",
+      "label": "note_001.md",
+      "cluster": "vault",
+      "deg": 6
+    },
+    {
+      "id": "/workspace/notes/note_002.md",
+      "label": "note_002.md",
+      "cluster": "vault",
+      "deg": 6
+    },
+    {
+      "id": "/workspace/notes/note_003.md",
+      "label": "note_003.md",
+      "cluster": "vault",
+      "deg": 4
+    },
+    {
+      "id": "/workspace/notes/note_004.md",
+      "label": "note_004.md",
+      "cluster": "vault",
+      "deg": 4
+    },
+    {
+      "id": "/workspace/notes/note_005.md",
+      "label": "note_005.md",
+      "cluster": "vault",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/notes/note_006.md",
+      "label": "note_006.md",
+      "cluster": "vault",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/notes/note_007.md",
+      "label": "note_007.md",
+      "cluster": "vault",
+      "deg": 6
+    },
+    {
+      "id": "/workspace/notes/note_008.md",
+      "label": "note_008.md",
+      "cluster": "vault",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/notes/note_009.md",
+      "label": "note_009.md",
+      "cluster": "vault",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/notes/note_010.md",
+      "label": "note_010.md",
+      "cluster": "vault",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/notes/note_011.md",
+      "label": "note_011.md",
+      "cluster": "vault",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/notes/note_012.md",
+      "label": "note_012.md",
+      "cluster": "vault",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/notes/note_013.md",
+      "label": "note_013.md",
+      "cluster": "vault",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/notes/note_014.md",
+      "label": "note_014.md",
+      "cluster": "vault",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/notes/note_015.md",
+      "label": "note_015.md",
+      "cluster": "vault",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/notes/note_016.md",
+      "label": "note_016.md",
+      "cluster": "vault",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/notes/note_017.md",
+      "label": "note_017.md",
+      "cluster": "vault",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/notes/note_018.md",
+      "label": "note_018.md",
+      "cluster": "vault",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/notes/note_019.md",
+      "label": "note_019.md",
+      "cluster": "vault",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/notes/note_020.md",
+      "label": "note_020.md",
+      "cluster": "vault",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/notes/note_021.md",
+      "label": "note_021.md",
+      "cluster": "vault",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/notes/note_022.md",
+      "label": "note_022.md",
+      "cluster": "vault",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/notes/note_023.md",
+      "label": "note_023.md",
+      "cluster": "vault",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/notes/note_024.md",
+      "label": "note_024.md",
+      "cluster": "vault",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/notes/note_025.md",
+      "label": "note_025.md",
+      "cluster": "vault",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/notes/note_026.md",
+      "label": "note_026.md",
+      "cluster": "vault",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/notes/note_027.md",
+      "label": "note_027.md",
+      "cluster": "vault",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/notes/note_028.md",
+      "label": "note_028.md",
+      "cluster": "vault",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/notes/note_029.md",
+      "label": "note_029.md",
+      "cluster": "vault",
+      "deg": 4
+    },
+    {
+      "id": "/workspace/notes/note_030.md",
+      "label": "note_030.md",
+      "cluster": "vault",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/notes/note_031.md",
+      "label": "note_031.md",
+      "cluster": "vault",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/notes/note_032.md",
+      "label": "note_032.md",
+      "cluster": "vault",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/notes/note_033.md",
+      "label": "note_033.md",
+      "cluster": "vault",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/notes/note_034.md",
+      "label": "note_034.md",
+      "cluster": "vault",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/notes/note_035.md",
+      "label": "note_035.md",
+      "cluster": "vault",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/notes/note_036.md",
+      "label": "note_036.md",
+      "cluster": "vault",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/notes/note_037.md",
+      "label": "note_037.md",
+      "cluster": "vault",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/notes/note_038.md",
+      "label": "note_038.md",
+      "cluster": "vault",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/notes/note_039.md",
+      "label": "note_039.md",
+      "cluster": "vault",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/notes/note_040.md",
+      "label": "note_040.md",
+      "cluster": "vault",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/notes/note_041.md",
+      "label": "note_041.md",
+      "cluster": "vault",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/notes/note_042.md",
+      "label": "note_042.md",
+      "cluster": "vault",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/notes/note_043.md",
+      "label": "note_043.md",
+      "cluster": "vault",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/notes/note_044.md",
+      "label": "note_044.md",
+      "cluster": "vault",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/notes/note_045.md",
+      "label": "note_045.md",
+      "cluster": "vault",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/notes/note_046.md",
+      "label": "note_046.md",
+      "cluster": "vault",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/notes/note_047.md",
+      "label": "note_047.md",
+      "cluster": "vault",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/notes/note_048.md",
+      "label": "note_048.md",
+      "cluster": "vault",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/notes/note_049.md",
+      "label": "note_049.md",
+      "cluster": "vault",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/notes/note_050.md",
+      "label": "note_050.md",
+      "cluster": "vault",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/notes/note_051.md",
+      "label": "note_051.md",
+      "cluster": "vault",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/notes/note_052.md",
+      "label": "note_052.md",
+      "cluster": "vault",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/notes/note_053.md",
+      "label": "note_053.md",
+      "cluster": "vault",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/notes/note_054.md",
+      "label": "note_054.md",
+      "cluster": "vault",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/notes/note_055.md",
+      "label": "note_055.md",
+      "cluster": "vault",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/notes/note_056.md",
+      "label": "note_056.md",
+      "cluster": "vault",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/notes/note_057.md",
+      "label": "note_057.md",
+      "cluster": "vault",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/notes/note_058.md",
+      "label": "note_058.md",
+      "cluster": "vault",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/notes/note_059.md",
+      "label": "note_059.md",
+      "cluster": "vault",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/alpha/README.md",
+      "label": "README.md",
+      "cluster": "alpha",
+      "deg": 6
+    },
+    {
+      "id": "/workspace/alpha/mod_01.py",
+      "label": "mod_01.py",
+      "cluster": "alpha",
+      "deg": 6
+    },
+    {
+      "id": "/workspace/alpha/mod_02.py",
+      "label": "mod_02.py",
+      "cluster": "alpha",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/alpha/mod_03.py",
+      "label": "mod_03.py",
+      "cluster": "alpha",
+      "deg": 4
+    },
+    {
+      "id": "/workspace/alpha/mod_04.py",
+      "label": "mod_04.py",
+      "cluster": "alpha",
+      "deg": 4
+    },
+    {
+      "id": "/workspace/alpha/mod_05.py",
+      "label": "mod_05.py",
+      "cluster": "alpha",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/alpha/mod_06.py",
+      "label": "mod_06.py",
+      "cluster": "alpha",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/alpha/mod_07.py",
+      "label": "mod_07.py",
+      "cluster": "alpha",
+      "deg": 6
+    },
+    {
+      "id": "/workspace/alpha/mod_08.py",
+      "label": "mod_08.py",
+      "cluster": "alpha",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/alpha/mod_09.py",
+      "label": "mod_09.py",
+      "cluster": "alpha",
+      "deg": 4
+    },
+    {
+      "id": "/workspace/alpha/mod_10.py",
+      "label": "mod_10.py",
+      "cluster": "alpha",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/alpha/mod_11.py",
+      "label": "mod_11.py",
+      "cluster": "alpha",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/alpha/mod_12.py",
+      "label": "mod_12.py",
+      "cluster": "alpha",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/alpha/mod_13.py",
+      "label": "mod_13.py",
+      "cluster": "alpha",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/alpha/mod_14.py",
+      "label": "mod_14.py",
+      "cluster": "alpha",
+      "deg": 4
+    },
+    {
+      "id": "/workspace/alpha/mod_15.py",
+      "label": "mod_15.py",
+      "cluster": "alpha",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/alpha/mod_16.py",
+      "label": "mod_16.py",
+      "cluster": "alpha",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/alpha/mod_17.py",
+      "label": "mod_17.py",
+      "cluster": "alpha",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/alpha/mod_18.py",
+      "label": "mod_18.py",
+      "cluster": "alpha",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/alpha/mod_19.py",
+      "label": "mod_19.py",
+      "cluster": "alpha",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/alpha/mod_20.py",
+      "label": "mod_20.py",
+      "cluster": "alpha",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/alpha/mod_21.py",
+      "label": "mod_21.py",
+      "cluster": "alpha",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/alpha/mod_22.py",
+      "label": "mod_22.py",
+      "cluster": "alpha",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/alpha/mod_23.py",
+      "label": "mod_23.py",
+      "cluster": "alpha",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/alpha/mod_24.py",
+      "label": "mod_24.py",
+      "cluster": "alpha",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/alpha/mod_25.py",
+      "label": "mod_25.py",
+      "cluster": "alpha",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/alpha/mod_26.py",
+      "label": "mod_26.py",
+      "cluster": "alpha",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/alpha/mod_27.py",
+      "label": "mod_27.py",
+      "cluster": "alpha",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/alpha/mod_28.py",
+      "label": "mod_28.py",
+      "cluster": "alpha",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/alpha/mod_29.py",
+      "label": "mod_29.py",
+      "cluster": "alpha",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/beta/README.md",
+      "label": "README.md",
+      "cluster": "beta",
+      "deg": 6
+    },
+    {
+      "id": "/workspace/beta/src_01.py",
+      "label": "src_01.py",
+      "cluster": "beta",
+      "deg": 6
+    },
+    {
+      "id": "/workspace/beta/src_02.py",
+      "label": "src_02.py",
+      "cluster": "beta",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/beta/src_03.py",
+      "label": "src_03.py",
+      "cluster": "beta",
+      "deg": 4
+    },
+    {
+      "id": "/workspace/beta/src_04.py",
+      "label": "src_04.py",
+      "cluster": "beta",
+      "deg": 4
+    },
+    {
+      "id": "/workspace/beta/src_05.py",
+      "label": "src_05.py",
+      "cluster": "beta",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/beta/src_06.py",
+      "label": "src_06.py",
+      "cluster": "beta",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/beta/src_07.py",
+      "label": "src_07.py",
+      "cluster": "beta",
+      "deg": 6
+    },
+    {
+      "id": "/workspace/beta/src_08.py",
+      "label": "src_08.py",
+      "cluster": "beta",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/beta/src_09.py",
+      "label": "src_09.py",
+      "cluster": "beta",
+      "deg": 4
+    },
+    {
+      "id": "/workspace/beta/src_10.py",
+      "label": "src_10.py",
+      "cluster": "beta",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/beta/src_11.py",
+      "label": "src_11.py",
+      "cluster": "beta",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/beta/src_12.py",
+      "label": "src_12.py",
+      "cluster": "beta",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/beta/src_13.py",
+      "label": "src_13.py",
+      "cluster": "beta",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/beta/src_14.py",
+      "label": "src_14.py",
+      "cluster": "beta",
+      "deg": 4
+    },
+    {
+      "id": "/workspace/beta/src_15.py",
+      "label": "src_15.py",
+      "cluster": "beta",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/beta/src_16.py",
+      "label": "src_16.py",
+      "cluster": "beta",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/beta/src_17.py",
+      "label": "src_17.py",
+      "cluster": "beta",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/beta/src_18.py",
+      "label": "src_18.py",
+      "cluster": "beta",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/beta/src_19.py",
+      "label": "src_19.py",
+      "cluster": "beta",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/beta/src_20.py",
+      "label": "src_20.py",
+      "cluster": "beta",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/beta/src_21.py",
+      "label": "src_21.py",
+      "cluster": "beta",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/beta/src_22.py",
+      "label": "src_22.py",
+      "cluster": "beta",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/beta/src_23.py",
+      "label": "src_23.py",
+      "cluster": "beta",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/beta/src_24.py",
+      "label": "src_24.py",
+      "cluster": "beta",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/beta/src_25.py",
+      "label": "src_25.py",
+      "cluster": "beta",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/beta/src_26.py",
+      "label": "src_26.py",
+      "cluster": "beta",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/beta/src_27.py",
+      "label": "src_27.py",
+      "cluster": "beta",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/beta/src_28.py",
+      "label": "src_28.py",
+      "cluster": "beta",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/beta/src_29.py",
+      "label": "src_29.py",
+      "cluster": "beta",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/gamma/README.md",
+      "label": "README.md",
+      "cluster": "gamma",
+      "deg": 6
+    },
+    {
+      "id": "/workspace/gamma/lib_01.py",
+      "label": "lib_01.py",
+      "cluster": "gamma",
+      "deg": 6
+    },
+    {
+      "id": "/workspace/gamma/lib_02.py",
+      "label": "lib_02.py",
+      "cluster": "gamma",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/gamma/lib_03.py",
+      "label": "lib_03.py",
+      "cluster": "gamma",
+      "deg": 4
+    },
+    {
+      "id": "/workspace/gamma/lib_04.py",
+      "label": "lib_04.py",
+      "cluster": "gamma",
+      "deg": 4
+    },
+    {
+      "id": "/workspace/gamma/lib_05.py",
+      "label": "lib_05.py",
+      "cluster": "gamma",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/gamma/lib_06.py",
+      "label": "lib_06.py",
+      "cluster": "gamma",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/gamma/lib_07.py",
+      "label": "lib_07.py",
+      "cluster": "gamma",
+      "deg": 6
+    },
+    {
+      "id": "/workspace/gamma/lib_08.py",
+      "label": "lib_08.py",
+      "cluster": "gamma",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/gamma/lib_09.py",
+      "label": "lib_09.py",
+      "cluster": "gamma",
+      "deg": 4
+    },
+    {
+      "id": "/workspace/gamma/lib_10.py",
+      "label": "lib_10.py",
+      "cluster": "gamma",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/gamma/lib_11.py",
+      "label": "lib_11.py",
+      "cluster": "gamma",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/gamma/lib_12.py",
+      "label": "lib_12.py",
+      "cluster": "gamma",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/gamma/lib_13.py",
+      "label": "lib_13.py",
+      "cluster": "gamma",
+      "deg": 5
+    },
+    {
+      "id": "/workspace/gamma/lib_14.py",
+      "label": "lib_14.py",
+      "cluster": "gamma",
+      "deg": 4
+    },
+    {
+      "id": "/workspace/gamma/lib_15.py",
+      "label": "lib_15.py",
+      "cluster": "gamma",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/gamma/lib_16.py",
+      "label": "lib_16.py",
+      "cluster": "gamma",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/gamma/lib_17.py",
+      "label": "lib_17.py",
+      "cluster": "gamma",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/gamma/lib_18.py",
+      "label": "lib_18.py",
+      "cluster": "gamma",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/gamma/lib_19.py",
+      "label": "lib_19.py",
+      "cluster": "gamma",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/gamma/lib_20.py",
+      "label": "lib_20.py",
+      "cluster": "gamma",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/gamma/lib_21.py",
+      "label": "lib_21.py",
+      "cluster": "gamma",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/gamma/lib_22.py",
+      "label": "lib_22.py",
+      "cluster": "gamma",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/gamma/lib_23.py",
+      "label": "lib_23.py",
+      "cluster": "gamma",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/gamma/lib_24.py",
+      "label": "lib_24.py",
+      "cluster": "gamma",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/gamma/lib_25.py",
+      "label": "lib_25.py",
+      "cluster": "gamma",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/gamma/lib_26.py",
+      "label": "lib_26.py",
+      "cluster": "gamma",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/gamma/lib_27.py",
+      "label": "lib_27.py",
+      "cluster": "gamma",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/gamma/lib_28.py",
+      "label": "lib_28.py",
+      "cluster": "gamma",
+      "deg": 3
+    },
+    {
+      "id": "/workspace/gamma/lib_29.py",
+      "label": "lib_29.py",
+      "cluster": "gamma",
+      "deg": 3
+    }
+  ],
+  "links": [
+    {
+      "s": "/workspace/notes/index.md",
+      "t": "/workspace/notes/note_001.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/index.md",
+      "t": "/workspace/notes/note_002.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_001.md",
+      "t": "/workspace/notes/note_003.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_001.md",
+      "t": "/workspace/notes/note_004.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_002.md",
+      "t": "/workspace/notes/note_005.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_002.md",
+      "t": "/workspace/notes/note_006.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_003.md",
+      "t": "/workspace/notes/note_007.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_003.md",
+      "t": "/workspace/notes/note_008.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_004.md",
+      "t": "/workspace/notes/note_009.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_004.md",
+      "t": "/workspace/notes/note_010.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_005.md",
+      "t": "/workspace/notes/note_011.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_005.md",
+      "t": "/workspace/notes/note_012.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_006.md",
+      "t": "/workspace/notes/note_013.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_006.md",
+      "t": "/workspace/notes/note_014.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_007.md",
+      "t": "/workspace/notes/note_015.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_007.md",
+      "t": "/workspace/notes/note_016.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_008.md",
+      "t": "/workspace/notes/note_017.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_008.md",
+      "t": "/workspace/notes/note_018.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_009.md",
+      "t": "/workspace/notes/note_019.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_009.md",
+      "t": "/workspace/notes/note_020.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_010.md",
+      "t": "/workspace/notes/note_021.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_010.md",
+      "t": "/workspace/notes/note_022.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_011.md",
+      "t": "/workspace/notes/note_023.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_011.md",
+      "t": "/workspace/notes/note_024.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_012.md",
+      "t": "/workspace/notes/note_025.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_012.md",
+      "t": "/workspace/notes/note_026.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_013.md",
+      "t": "/workspace/notes/note_027.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_013.md",
+      "t": "/workspace/notes/note_028.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_014.md",
+      "t": "/workspace/notes/note_029.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_014.md",
+      "t": "/workspace/notes/note_030.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_015.md",
+      "t": "/workspace/notes/note_031.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_015.md",
+      "t": "/workspace/notes/note_032.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_016.md",
+      "t": "/workspace/notes/note_033.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_016.md",
+      "t": "/workspace/notes/note_034.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_017.md",
+      "t": "/workspace/notes/note_035.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_017.md",
+      "t": "/workspace/notes/note_036.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_018.md",
+      "t": "/workspace/notes/note_037.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_018.md",
+      "t": "/workspace/notes/note_038.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_019.md",
+      "t": "/workspace/notes/note_039.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_019.md",
+      "t": "/workspace/notes/note_040.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_020.md",
+      "t": "/workspace/notes/note_041.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_020.md",
+      "t": "/workspace/notes/note_042.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_021.md",
+      "t": "/workspace/notes/note_043.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_021.md",
+      "t": "/workspace/notes/note_044.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_022.md",
+      "t": "/workspace/notes/note_045.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_022.md",
+      "t": "/workspace/notes/note_046.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_023.md",
+      "t": "/workspace/notes/note_047.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_023.md",
+      "t": "/workspace/notes/note_048.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_024.md",
+      "t": "/workspace/notes/note_049.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_024.md",
+      "t": "/workspace/notes/note_050.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_025.md",
+      "t": "/workspace/notes/note_051.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_025.md",
+      "t": "/workspace/notes/note_052.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_026.md",
+      "t": "/workspace/notes/note_053.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_026.md",
+      "t": "/workspace/notes/note_054.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_027.md",
+      "t": "/workspace/notes/note_055.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_027.md",
+      "t": "/workspace/notes/note_056.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_028.md",
+      "t": "/workspace/notes/note_057.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_028.md",
+      "t": "/workspace/notes/note_058.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_029.md",
+      "t": "/workspace/notes/note_059.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/alpha/README.md",
+      "t": "/workspace/alpha/mod_01.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/README.md",
+      "t": "/workspace/alpha/mod_02.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_01.py",
+      "t": "/workspace/alpha/mod_03.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_01.py",
+      "t": "/workspace/alpha/mod_04.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_02.py",
+      "t": "/workspace/alpha/mod_05.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_02.py",
+      "t": "/workspace/alpha/mod_06.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_03.py",
+      "t": "/workspace/alpha/mod_07.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_03.py",
+      "t": "/workspace/alpha/mod_08.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_04.py",
+      "t": "/workspace/alpha/mod_09.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_04.py",
+      "t": "/workspace/alpha/mod_10.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_05.py",
+      "t": "/workspace/alpha/mod_11.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_05.py",
+      "t": "/workspace/alpha/mod_12.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_06.py",
+      "t": "/workspace/alpha/mod_13.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_06.py",
+      "t": "/workspace/alpha/mod_14.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_07.py",
+      "t": "/workspace/alpha/mod_15.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_07.py",
+      "t": "/workspace/alpha/mod_16.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_08.py",
+      "t": "/workspace/alpha/mod_17.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_08.py",
+      "t": "/workspace/alpha/mod_18.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_09.py",
+      "t": "/workspace/alpha/mod_19.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_09.py",
+      "t": "/workspace/alpha/mod_20.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_10.py",
+      "t": "/workspace/alpha/mod_21.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_10.py",
+      "t": "/workspace/alpha/mod_22.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_11.py",
+      "t": "/workspace/alpha/mod_23.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_11.py",
+      "t": "/workspace/alpha/mod_24.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_12.py",
+      "t": "/workspace/alpha/mod_25.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_12.py",
+      "t": "/workspace/alpha/mod_26.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_13.py",
+      "t": "/workspace/alpha/mod_27.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_13.py",
+      "t": "/workspace/alpha/mod_28.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_14.py",
+      "t": "/workspace/alpha/mod_29.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/README.md",
+      "t": "/workspace/beta/src_01.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/README.md",
+      "t": "/workspace/beta/src_02.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_01.py",
+      "t": "/workspace/beta/src_03.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_01.py",
+      "t": "/workspace/beta/src_04.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_02.py",
+      "t": "/workspace/beta/src_05.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_02.py",
+      "t": "/workspace/beta/src_06.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_03.py",
+      "t": "/workspace/beta/src_07.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_03.py",
+      "t": "/workspace/beta/src_08.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_04.py",
+      "t": "/workspace/beta/src_09.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_04.py",
+      "t": "/workspace/beta/src_10.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_05.py",
+      "t": "/workspace/beta/src_11.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_05.py",
+      "t": "/workspace/beta/src_12.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_06.py",
+      "t": "/workspace/beta/src_13.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_06.py",
+      "t": "/workspace/beta/src_14.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_07.py",
+      "t": "/workspace/beta/src_15.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_07.py",
+      "t": "/workspace/beta/src_16.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_08.py",
+      "t": "/workspace/beta/src_17.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_08.py",
+      "t": "/workspace/beta/src_18.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_09.py",
+      "t": "/workspace/beta/src_19.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_09.py",
+      "t": "/workspace/beta/src_20.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_10.py",
+      "t": "/workspace/beta/src_21.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_10.py",
+      "t": "/workspace/beta/src_22.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_11.py",
+      "t": "/workspace/beta/src_23.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_11.py",
+      "t": "/workspace/beta/src_24.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_12.py",
+      "t": "/workspace/beta/src_25.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_12.py",
+      "t": "/workspace/beta/src_26.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_13.py",
+      "t": "/workspace/beta/src_27.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_13.py",
+      "t": "/workspace/beta/src_28.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_14.py",
+      "t": "/workspace/beta/src_29.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/README.md",
+      "t": "/workspace/gamma/lib_01.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/README.md",
+      "t": "/workspace/gamma/lib_02.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_01.py",
+      "t": "/workspace/gamma/lib_03.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_01.py",
+      "t": "/workspace/gamma/lib_04.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_02.py",
+      "t": "/workspace/gamma/lib_05.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_02.py",
+      "t": "/workspace/gamma/lib_06.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_03.py",
+      "t": "/workspace/gamma/lib_07.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_03.py",
+      "t": "/workspace/gamma/lib_08.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_04.py",
+      "t": "/workspace/gamma/lib_09.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_04.py",
+      "t": "/workspace/gamma/lib_10.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_05.py",
+      "t": "/workspace/gamma/lib_11.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_05.py",
+      "t": "/workspace/gamma/lib_12.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_06.py",
+      "t": "/workspace/gamma/lib_13.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_06.py",
+      "t": "/workspace/gamma/lib_14.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_07.py",
+      "t": "/workspace/gamma/lib_15.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_07.py",
+      "t": "/workspace/gamma/lib_16.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_08.py",
+      "t": "/workspace/gamma/lib_17.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_08.py",
+      "t": "/workspace/gamma/lib_18.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_09.py",
+      "t": "/workspace/gamma/lib_19.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_09.py",
+      "t": "/workspace/gamma/lib_20.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_10.py",
+      "t": "/workspace/gamma/lib_21.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_10.py",
+      "t": "/workspace/gamma/lib_22.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_11.py",
+      "t": "/workspace/gamma/lib_23.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_11.py",
+      "t": "/workspace/gamma/lib_24.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_12.py",
+      "t": "/workspace/gamma/lib_25.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_12.py",
+      "t": "/workspace/gamma/lib_26.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_13.py",
+      "t": "/workspace/gamma/lib_27.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_13.py",
+      "t": "/workspace/gamma/lib_28.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_14.py",
+      "t": "/workspace/gamma/lib_29.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/notes/index.md",
+      "t": "/workspace/notes/note_005.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_001.md",
+      "t": "/workspace/notes/note_006.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_002.md",
+      "t": "/workspace/notes/note_007.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_005.md",
+      "t": "/workspace/notes/note_010.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_006.md",
+      "t": "/workspace/notes/note_011.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_007.md",
+      "t": "/workspace/notes/note_012.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_008.md",
+      "t": "/workspace/notes/note_013.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_009.md",
+      "t": "/workspace/notes/note_014.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_010.md",
+      "t": "/workspace/notes/note_015.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_011.md",
+      "t": "/workspace/notes/note_016.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_012.md",
+      "t": "/workspace/notes/note_017.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_013.md",
+      "t": "/workspace/notes/note_018.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_014.md",
+      "t": "/workspace/notes/note_019.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_015.md",
+      "t": "/workspace/notes/note_020.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_016.md",
+      "t": "/workspace/notes/note_021.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_017.md",
+      "t": "/workspace/notes/note_022.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_018.md",
+      "t": "/workspace/notes/note_023.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_019.md",
+      "t": "/workspace/notes/note_024.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_020.md",
+      "t": "/workspace/notes/note_025.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_021.md",
+      "t": "/workspace/notes/note_026.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_022.md",
+      "t": "/workspace/notes/note_027.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_023.md",
+      "t": "/workspace/notes/note_028.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_024.md",
+      "t": "/workspace/notes/note_029.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_025.md",
+      "t": "/workspace/notes/note_030.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_026.md",
+      "t": "/workspace/notes/note_031.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_027.md",
+      "t": "/workspace/notes/note_032.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_028.md",
+      "t": "/workspace/notes/note_033.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_029.md",
+      "t": "/workspace/notes/note_034.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_030.md",
+      "t": "/workspace/notes/note_035.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_031.md",
+      "t": "/workspace/notes/note_036.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_032.md",
+      "t": "/workspace/notes/note_037.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_033.md",
+      "t": "/workspace/notes/note_038.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_034.md",
+      "t": "/workspace/notes/note_039.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_035.md",
+      "t": "/workspace/notes/note_040.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_036.md",
+      "t": "/workspace/notes/note_041.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_037.md",
+      "t": "/workspace/notes/note_042.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_038.md",
+      "t": "/workspace/notes/note_043.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_039.md",
+      "t": "/workspace/notes/note_044.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_040.md",
+      "t": "/workspace/notes/note_045.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_041.md",
+      "t": "/workspace/notes/note_046.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_042.md",
+      "t": "/workspace/notes/note_047.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_043.md",
+      "t": "/workspace/notes/note_048.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_044.md",
+      "t": "/workspace/notes/note_049.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_045.md",
+      "t": "/workspace/notes/note_050.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_046.md",
+      "t": "/workspace/notes/note_051.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_047.md",
+      "t": "/workspace/notes/note_052.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_048.md",
+      "t": "/workspace/notes/note_053.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_049.md",
+      "t": "/workspace/notes/note_054.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_050.md",
+      "t": "/workspace/notes/note_055.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_051.md",
+      "t": "/workspace/notes/note_056.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_052.md",
+      "t": "/workspace/notes/note_057.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_053.md",
+      "t": "/workspace/notes/note_058.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_054.md",
+      "t": "/workspace/notes/note_059.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_055.md",
+      "t": "/workspace/notes/index.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_056.md",
+      "t": "/workspace/notes/note_001.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_057.md",
+      "t": "/workspace/notes/note_002.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_058.md",
+      "t": "/workspace/notes/note_003.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_059.md",
+      "t": "/workspace/notes/note_004.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/index.md",
+      "t": "/workspace/notes/note_007.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_001.md",
+      "t": "/workspace/notes/note_008.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/notes/note_002.md",
+      "t": "/workspace/notes/note_009.md",
+      "kind": "wikilink"
+    },
+    {
+      "s": "/workspace/alpha/README.md",
+      "t": "/workspace/alpha/mod_05.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_01.py",
+      "t": "/workspace/alpha/mod_06.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_02.py",
+      "t": "/workspace/alpha/mod_07.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_05.py",
+      "t": "/workspace/alpha/mod_10.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_06.py",
+      "t": "/workspace/alpha/mod_11.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_07.py",
+      "t": "/workspace/alpha/mod_12.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_08.py",
+      "t": "/workspace/alpha/mod_13.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_09.py",
+      "t": "/workspace/alpha/mod_14.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_10.py",
+      "t": "/workspace/alpha/mod_15.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_11.py",
+      "t": "/workspace/alpha/mod_16.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_12.py",
+      "t": "/workspace/alpha/mod_17.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_13.py",
+      "t": "/workspace/alpha/mod_18.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_14.py",
+      "t": "/workspace/alpha/mod_19.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_15.py",
+      "t": "/workspace/alpha/mod_20.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_16.py",
+      "t": "/workspace/alpha/mod_21.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_17.py",
+      "t": "/workspace/alpha/mod_22.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_18.py",
+      "t": "/workspace/alpha/mod_23.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_19.py",
+      "t": "/workspace/alpha/mod_24.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_20.py",
+      "t": "/workspace/alpha/mod_25.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_21.py",
+      "t": "/workspace/alpha/mod_26.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_22.py",
+      "t": "/workspace/alpha/mod_27.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_23.py",
+      "t": "/workspace/alpha/mod_28.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_24.py",
+      "t": "/workspace/alpha/mod_29.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_25.py",
+      "t": "/workspace/alpha/README.md",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_26.py",
+      "t": "/workspace/alpha/mod_01.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_27.py",
+      "t": "/workspace/alpha/mod_02.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_28.py",
+      "t": "/workspace/alpha/mod_03.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_29.py",
+      "t": "/workspace/alpha/mod_04.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/README.md",
+      "t": "/workspace/alpha/mod_07.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/mod_01.py",
+      "t": "/workspace/alpha/mod_08.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/README.md",
+      "t": "/workspace/beta/src_05.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_01.py",
+      "t": "/workspace/beta/src_06.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_02.py",
+      "t": "/workspace/beta/src_07.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_05.py",
+      "t": "/workspace/beta/src_10.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_06.py",
+      "t": "/workspace/beta/src_11.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_07.py",
+      "t": "/workspace/beta/src_12.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_08.py",
+      "t": "/workspace/beta/src_13.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_09.py",
+      "t": "/workspace/beta/src_14.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_10.py",
+      "t": "/workspace/beta/src_15.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_11.py",
+      "t": "/workspace/beta/src_16.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_12.py",
+      "t": "/workspace/beta/src_17.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_13.py",
+      "t": "/workspace/beta/src_18.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_14.py",
+      "t": "/workspace/beta/src_19.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_15.py",
+      "t": "/workspace/beta/src_20.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_16.py",
+      "t": "/workspace/beta/src_21.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_17.py",
+      "t": "/workspace/beta/src_22.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_18.py",
+      "t": "/workspace/beta/src_23.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_19.py",
+      "t": "/workspace/beta/src_24.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_20.py",
+      "t": "/workspace/beta/src_25.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_21.py",
+      "t": "/workspace/beta/src_26.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_22.py",
+      "t": "/workspace/beta/src_27.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_23.py",
+      "t": "/workspace/beta/src_28.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_24.py",
+      "t": "/workspace/beta/src_29.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_25.py",
+      "t": "/workspace/beta/README.md",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_26.py",
+      "t": "/workspace/beta/src_01.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_27.py",
+      "t": "/workspace/beta/src_02.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_28.py",
+      "t": "/workspace/beta/src_03.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_29.py",
+      "t": "/workspace/beta/src_04.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/README.md",
+      "t": "/workspace/beta/src_07.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/beta/src_01.py",
+      "t": "/workspace/beta/src_08.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/README.md",
+      "t": "/workspace/gamma/lib_05.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_01.py",
+      "t": "/workspace/gamma/lib_06.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_02.py",
+      "t": "/workspace/gamma/lib_07.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_05.py",
+      "t": "/workspace/gamma/lib_10.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_06.py",
+      "t": "/workspace/gamma/lib_11.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_07.py",
+      "t": "/workspace/gamma/lib_12.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_08.py",
+      "t": "/workspace/gamma/lib_13.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_09.py",
+      "t": "/workspace/gamma/lib_14.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_10.py",
+      "t": "/workspace/gamma/lib_15.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_11.py",
+      "t": "/workspace/gamma/lib_16.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_12.py",
+      "t": "/workspace/gamma/lib_17.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_13.py",
+      "t": "/workspace/gamma/lib_18.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_14.py",
+      "t": "/workspace/gamma/lib_19.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_15.py",
+      "t": "/workspace/gamma/lib_20.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_16.py",
+      "t": "/workspace/gamma/lib_21.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_17.py",
+      "t": "/workspace/gamma/lib_22.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_18.py",
+      "t": "/workspace/gamma/lib_23.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_19.py",
+      "t": "/workspace/gamma/lib_24.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_20.py",
+      "t": "/workspace/gamma/lib_25.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_21.py",
+      "t": "/workspace/gamma/lib_26.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_22.py",
+      "t": "/workspace/gamma/lib_27.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_23.py",
+      "t": "/workspace/gamma/lib_28.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_24.py",
+      "t": "/workspace/gamma/lib_29.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_25.py",
+      "t": "/workspace/gamma/README.md",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_26.py",
+      "t": "/workspace/gamma/lib_01.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_27.py",
+      "t": "/workspace/gamma/lib_02.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_28.py",
+      "t": "/workspace/gamma/lib_03.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_29.py",
+      "t": "/workspace/gamma/lib_04.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/README.md",
+      "t": "/workspace/gamma/lib_07.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/gamma/lib_01.py",
+      "t": "/workspace/gamma/lib_08.py",
+      "kind": "import"
+    },
+    {
+      "s": "/workspace/alpha/README.md",
+      "t": "/workspace/notes/index.md",
+      "kind": "ref"
+    },
+    {
+      "s": "/workspace/beta/README.md",
+      "t": "/workspace/notes/index.md",
+      "kind": "ref"
+    },
+    {
+      "s": "/workspace/gamma/README.md",
+      "t": "/workspace/notes/index.md",
+      "kind": "ref"
+    }
+  ],
+  "agents": [
+    {
+      "id": "hermes:main",
+      "family": "hermes",
+      "color": "#FFD400",
+      "label": "Hermes",
+      "parent": null,
+      "status": "working",
+      "state": "working",
+      "started": 1796099580.0,
+      "elapsed_s": 420,
+      "task_started": 1796099400.0,
+      "last_evidence": 1796099998.0,
+      "last_tool": "Read",
+      "lane": "notes",
+      "lane_id": "/workspace/notes",
+      "cwd": "/workspace/notes",
+      "target": "/workspace/notes/index.md",
+      "task": "Synthesize workspace index",
+      "action": "Reading index.md",
+      "model": "hermes-3-70b",
+      "activity": {
+        "start": 1796099880.0,
+        "step": 4,
+        "values": [
+          0.8,
+          0.9,
+          0.7
+        ]
+      },
+      "tokens": {
+        "in": 4200,
+        "out": 950,
+        "cache_read": 18000
+      }
+    },
+    {
+      "id": "hermes:sub1",
+      "family": "hermes",
+      "color": "#FFD400",
+      "label": "Hermes Worker",
+      "parent": "hermes:main",
+      "status": "working",
+      "state": "working",
+      "started": 1796099820.0,
+      "elapsed_s": 180,
+      "task_started": 1796099820.0,
+      "last_evidence": 1796099996.0,
+      "last_tool": "Grep",
+      "lane": "alpha",
+      "lane_id": "/workspace/alpha",
+      "cwd": "/workspace/alpha",
+      "target": "/workspace/alpha/mod_01.py",
+      "task": "Scan alpha module exports",
+      "action": "Searching mod_01.py",
+      "model": "hermes-3-70b",
+      "activity": {
+        "start": 1796099880.0,
+        "step": 4,
+        "values": [
+          0.6,
+          0.7,
+          0.8
+        ]
+      },
+      "tokens": {
+        "in": 1800,
+        "out": 420,
+        "cache_read": 6200
+      }
+    },
+    {
+      "id": "gpt:alpha",
+      "family": "gpt",
+      "color": "#FFFFFF",
+      "label": "Codex Alpha",
+      "parent": "hermes:main",
+      "status": "working",
+      "state": "working",
+      "started": 1796099760.0,
+      "elapsed_s": 240,
+      "task_started": 1796099700.0,
+      "last_evidence": 1796099997.0,
+      "last_tool": "Edit",
+      "lane": "alpha",
+      "lane_id": "/workspace/alpha",
+      "cwd": "/workspace/alpha",
+      "target": "/workspace/alpha/README.md",
+      "task": "Refactor alpha pipeline",
+      "action": "Editing README.md",
+      "model": "gpt-5.3-codex",
+      "activity": {
+        "start": 1796099880.0,
+        "step": 4,
+        "values": [
+          0.9,
+          0.85,
+          0.95
+        ]
+      },
+      "tokens": {
+        "in": 3100,
+        "out": 1120,
+        "cache_read": 24000
+      }
+    },
+    {
+      "id": "gpt:beta",
+      "family": "gpt",
+      "color": "#FFFFFF",
+      "label": "Codex Beta",
+      "parent": null,
+      "status": "idle",
+      "state": "waiting",
+      "started": 1796099100.0,
+      "elapsed_s": 0,
+      "task_started": 1796099100.0,
+      "last_evidence": 1796099935.0,
+      "last_tool": "Bash",
+      "lane": "beta",
+      "lane_id": "/workspace/beta",
+      "cwd": "/workspace/beta",
+      "target": "/workspace/beta/src_02.py",
+      "task": "Verify beta test suite",
+      "action": "Waiting for next step",
+      "model": "gpt-5.3-codex",
+      "activity": {
+        "start": 1796099880.0,
+        "step": 4,
+        "values": [
+          0.2,
+          0.1,
+          0.0
+        ]
+      },
+      "tokens": {
+        "in": 2600,
+        "out": 840,
+        "cache_read": 15400
+      }
+    },
+    {
+      "id": "claude:beta",
+      "family": "claude",
+      "color": "#FF8A00",
+      "label": "Claude Beta",
+      "parent": null,
+      "status": "working",
+      "state": "working",
+      "started": 1796099690.0,
+      "elapsed_s": 310,
+      "task_started": 1796099520.0,
+      "last_evidence": 1796099999.0,
+      "last_tool": "Write",
+      "lane": "beta",
+      "lane_id": "/workspace/beta",
+      "cwd": "/workspace/beta",
+      "target": "/workspace/beta/README.md",
+      "task": "Document beta architecture",
+      "action": "Writing README.md",
+      "model": "claude-opus-4-6",
+      "activity": {
+        "start": 1796099880.0,
+        "step": 4,
+        "values": [
+          0.85,
+          0.9,
+          0.88
+        ]
+      },
+      "tokens": {
+        "in": 5400,
+        "out": 1640,
+        "cache_read": 42000
+      }
+    },
+    {
+      "id": "claude:sub1",
+      "family": "claude",
+      "color": "#FF8A00",
+      "label": "Claude Reviewer",
+      "parent": "claude:beta",
+      "status": "idle",
+      "state": "waiting",
+      "needs_you": true,
+      "state_reason": "asked you a question",
+      "started": 1796099880.0,
+      "elapsed_s": 0,
+      "task_started": 1796099850.0,
+      "last_evidence": 1796099985.0,
+      "last_tool": "AskUserQuestion",
+      "lane": "beta",
+      "lane_id": "/workspace/beta",
+      "cwd": "/workspace/beta",
+      "target": "/workspace/beta/src_05.py",
+      "task": "Confirm beta schema choice",
+      "action": "Asked you a question",
+      "model": "claude-haiku-4-5",
+      "activity": {
+        "start": 1796099880.0,
+        "step": 4,
+        "values": [
+          0.1,
+          0.1,
+          0.05
+        ]
+      },
+      "tokens": {
+        "in": 980,
+        "out": 260,
+        "cache_read": 4100
+      }
+    },
+    {
+      "id": "agy:gamma",
+      "family": "agy",
+      "color": "#2F8BFF",
+      "label": "Antigravity Gamma",
+      "parent": null,
+      "status": "working",
+      "state": "working",
+      "started": 1796099790.0,
+      "elapsed_s": 210,
+      "task_started": 1796099640.0,
+      "last_evidence": 1796099995.0,
+      "last_tool": "edit_file",
+      "lane": "gamma",
+      "lane_id": "/workspace/gamma",
+      "cwd": "/workspace/gamma",
+      "target": "/workspace/gamma/README.md",
+      "task": "Update gamma bindings",
+      "action": "Editing README.md",
+      "model": "gemini-3-pro",
+      "activity": {
+        "start": 1796099880.0,
+        "step": 4,
+        "values": [
+          0.75,
+          0.82,
+          0.78
+        ]
+      },
+      "tokens": {
+        "in": 3900,
+        "out": 910,
+        "cache_read": 19500
+      }
+    },
+    {
+      "id": "agy:sub1",
+      "family": "agy",
+      "color": "#2F8BFF",
+      "label": "Antigravity Helper",
+      "parent": "agy:gamma",
+      "status": "idle",
+      "state": "waiting",
+      "started": 1796099905.0,
+      "elapsed_s": 0,
+      "task_started": 1796099905.0,
+      "last_evidence": 1796099955.0,
+      "last_tool": "read_file",
+      "lane": "gamma",
+      "lane_id": "/workspace/gamma",
+      "cwd": "/workspace/gamma",
+      "target": "/workspace/gamma/lib_03.py",
+      "task": "Inspect gamma helpers",
+      "action": "Idle",
+      "model": "gemini-3-flash",
+      "activity": {
+        "start": 1796099880.0,
+        "step": 4,
+        "values": [
+          0.15,
+          0.1,
+          0.0
+        ]
+      },
+      "tokens": {
+        "in": 1100,
+        "out": 310,
+        "cache_read": 5200
+      }
+    }
+  ],
+  "events": [
+    {
+      "t": 1796099971.0,
+      "agent_id": "hermes:main",
+      "op": "read",
+      "path": "/workspace/notes/index.md",
+      "ok": true
+    },
+    {
+      "t": 1796099972.0,
+      "agent_id": "hermes:sub1",
+      "op": "write",
+      "path": "/workspace/notes/note_007.md",
+      "ok": true
+    },
+    {
+      "t": 1796099973.0,
+      "agent_id": "gpt:alpha",
+      "op": "read",
+      "path": "/workspace/notes/note_014.md",
+      "ok": true
+    },
+    {
+      "t": 1796099974.0,
+      "agent_id": "gpt:beta",
+      "op": "write",
+      "path": "/workspace/notes/note_021.md",
+      "ok": true
+    },
+    {
+      "t": 1796099975.0,
+      "agent_id": "claude:beta",
+      "op": "read",
+      "path": "/workspace/notes/note_028.md",
+      "ok": true
+    },
+    {
+      "t": 1796099976.0,
+      "agent_id": "claude:sub1",
+      "op": "write",
+      "path": "/workspace/notes/note_035.md",
+      "ok": true
+    },
+    {
+      "t": 1796099977.0,
+      "agent_id": "agy:gamma",
+      "op": "read",
+      "path": "/workspace/notes/note_042.md",
+      "ok": true
+    },
+    {
+      "t": 1796099978.0,
+      "agent_id": "agy:sub1",
+      "op": "write",
+      "path": "/workspace/notes/note_049.md",
+      "ok": true
+    },
+    {
+      "t": 1796099979.0,
+      "agent_id": "hermes:main",
+      "op": "read",
+      "path": "/workspace/notes/note_056.md",
+      "ok": true
+    },
+    {
+      "t": 1796099980.0,
+      "agent_id": "hermes:sub1",
+      "op": "write",
+      "path": "/workspace/alpha/mod_03.py",
+      "ok": true
+    },
+    {
+      "t": 1796099981.0,
+      "agent_id": "gpt:alpha",
+      "op": "read",
+      "path": "/workspace/alpha/mod_10.py",
+      "ok": true
+    },
+    {
+      "t": 1796099982.0,
+      "agent_id": "gpt:beta",
+      "op": "write",
+      "path": "/workspace/alpha/mod_17.py",
+      "ok": true
+    },
+    {
+      "t": 1796099983.0,
+      "agent_id": "claude:beta",
+      "op": "read",
+      "path": "/workspace/alpha/mod_24.py",
+      "ok": true
+    },
+    {
+      "t": 1796099984.0,
+      "agent_id": "claude:sub1",
+      "op": "write",
+      "path": "/workspace/beta/src_01.py",
+      "ok": true
+    },
+    {
+      "t": 1796099985.0,
+      "agent_id": "agy:gamma",
+      "op": "read",
+      "path": "/workspace/beta/src_08.py",
+      "ok": true
+    },
+    {
+      "t": 1796099986.0,
+      "agent_id": "agy:sub1",
+      "op": "write",
+      "path": "/workspace/beta/src_15.py",
+      "ok": true
+    },
+    {
+      "t": 1796099987.0,
+      "agent_id": "hermes:main",
+      "op": "read",
+      "path": "/workspace/beta/src_22.py",
+      "ok": true
+    },
+    {
+      "t": 1796099988.0,
+      "agent_id": "hermes:sub1",
+      "op": "write",
+      "path": "/workspace/beta/src_29.py",
+      "ok": true
+    },
+    {
+      "t": 1796099989.0,
+      "agent_id": "gpt:alpha",
+      "op": "read",
+      "path": "/workspace/gamma/lib_06.py",
+      "ok": true
+    },
+    {
+      "t": 1796099990.0,
+      "agent_id": "gpt:beta",
+      "op": "write",
+      "path": "/workspace/gamma/lib_13.py",
+      "ok": true
+    },
+    {
+      "t": 1796099991.0,
+      "agent_id": "claude:beta",
+      "op": "read",
+      "path": "/workspace/gamma/lib_20.py",
+      "ok": true
+    },
+    {
+      "t": 1796099992.0,
+      "agent_id": "claude:sub1",
+      "op": "write",
+      "path": "/workspace/gamma/lib_27.py",
+      "ok": true
+    },
+    {
+      "t": 1796099993.0,
+      "agent_id": "agy:gamma",
+      "op": "read",
+      "path": "/workspace/notes/note_004.md",
+      "ok": true
+    },
+    {
+      "t": 1796099994.0,
+      "agent_id": "agy:sub1",
+      "op": "write",
+      "path": "/workspace/notes/note_011.md",
+      "ok": true
+    },
+    {
+      "t": 1796099995.0,
+      "agent_id": "hermes:main",
+      "op": "read",
+      "path": "/workspace/notes/note_018.md",
+      "ok": true
+    },
+    {
+      "t": 1796099996.0,
+      "agent_id": "hermes:sub1",
+      "op": "write",
+      "path": "/workspace/notes/note_025.md",
+      "ok": true
+    },
+    {
+      "t": 1796099997.0,
+      "agent_id": "gpt:alpha",
+      "op": "read",
+      "path": "/workspace/notes/note_032.md",
+      "ok": true
+    },
+    {
+      "t": 1796099998.0,
+      "agent_id": "gpt:beta",
+      "op": "write",
+      "path": "/workspace/notes/note_039.md",
+      "ok": true
+    },
+    {
+      "t": 1796099999.0,
+      "agent_id": "claude:beta",
+      "op": "read",
+      "path": "/workspace/notes/note_046.md",
+      "ok": true
+    },
+    {
+      "t": 1796100000.0,
+      "agent_id": "claude:sub1",
+      "op": "write",
+      "path": "/workspace/notes/note_053.md",
+      "ok": true
+    }
+  ],
+  "built": [
+    {
+      "path": "/workspace/notes/index.md",
+      "agent_id": "hermes:main",
+      "first_t": 1796099880.0,
+      "last_t": 1796099990.0,
+      "exists": true
+    },
+    {
+      "path": "/workspace/alpha/README.md",
+      "agent_id": "hermes:sub1",
+      "first_t": 1796099880.0,
+      "last_t": 1796099990.0,
+      "exists": true
+    },
+    {
+      "path": "/workspace/beta/README.md",
+      "agent_id": "gpt:alpha",
+      "first_t": 1796099880.0,
+      "last_t": 1796099990.0,
+      "exists": true
+    },
+    {
+      "path": "/workspace/gamma/README.md",
+      "agent_id": "gpt:beta",
+      "first_t": 1796099880.0,
+      "last_t": 1796099990.0,
+      "exists": true
+    },
+    {
+      "path": "/workspace/alpha/mod_05.py",
+      "agent_id": "claude:beta",
+      "first_t": 1796099880.0,
+      "last_t": 1796099990.0,
+      "exists": true
+    }
+  ],
+  "errors": [],
+  "receipts": [
+    {
+      "id": "job:20261201-01",
+      "t": 1796099910.0,
+      "kind": "job",
+      "level": "ok",
+      "agent_id": "gpt:alpha",
+      "text": "Alpha unit checks passed",
+      "lane_id": "/workspace/alpha"
+    },
+    {
+      "id": "finish:claude:beta",
+      "t": 1796099960.0,
+      "kind": "finish",
+      "level": "ok",
+      "agent_id": "claude:beta",
+      "text": "Beta doc pass \u00b7 Finished",
+      "lane_id": "/workspace/beta"
+    }
+  ],
+  "needs_you": [
+    {
+      "id": "ask:claude:sub1",
+      "t": 1796099985.0,
+      "kind": "ask",
+      "agent_id": "claude:sub1",
+      "text": "Confirm beta schema choice",
+      "lane_id": "/workspace/beta"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "spawn:hermes:main>hermes:sub1",
+      "kind": "spawn",
+      "source": "hermes:main",
+      "target": "hermes:sub1"
+    },
+    {
+      "id": "spawn:hermes:main>gpt:alpha",
+      "kind": "spawn",
+      "source": "hermes:main",
+      "target": "gpt:alpha"
+    },
+    {
+      "id": "spawn:claude:beta>claude:sub1",
+      "kind": "spawn",
+      "source": "claude:beta",
+      "target": "claude:sub1"
+    },
+    {
+      "id": "spawn:agy:gamma>agy:sub1",
+      "kind": "spawn",
+      "source": "agy:gamma",
+      "target": "agy:sub1"
+    }
+  ],
+  "usage": {
+    "claude": {
+      "week_used": 42,
+      "reset_in_h": 18
+    },
+    "codex": {
+      "week_used": 35,
+      "reset_in_h": 72
+    }
+  },
+  "mission": {
+    "worktrees": [
+      {
+        "id": "alpha",
+        "path": "/workspace/alpha",
+        "branch": "main",
+        "dirty": false,
+        "ahead": 1
+      },
+      {
+        "id": "beta",
+        "path": "/workspace/beta",
+        "branch": "feat/docs",
+        "dirty": true,
+        "ahead": 2
+      },
+      {
+        "id": "gamma",
+        "path": "/workspace/gamma",
+        "branch": "main",
+        "dirty": false,
+        "ahead": 0
+      }
+    ],
+    "columns": [
+      {
+        "id": "queued",
+        "title": "QUEUED"
+      },
+      {
+        "id": "working",
+        "title": "WORKING"
+      },
+      {
+        "id": "waiting",
+        "title": "WAITING"
+      },
+      {
+        "id": "review",
+        "title": "REVIEW"
+      },
+      {
+        "id": "merge-ready",
+        "title": "MERGE-READY"
+      },
+      {
+        "id": "merged",
+        "title": "MERGED"
+      }
+    ],
+    "trunk": {
+      "ahead_main": 3,
+      "last": {
+        "subject": "Update workspace pipeline",
+        "t": 1796098800.0
+      },
+      "commits": []
+    },
+    "machine": {
+      "budget": {
+        "total": 64.0,
+        "free_ram": 24.5,
+        "reserved": 16.0,
+        "free_vram": 8.0,
+        "vram_used": 4.0,
+        "vram_reserved": 4.0
+      },
+      "rows": [],
+      "disk": {
+        "home": {
+          "free_gb": 250
+        },
+        "data": {
+          "free_gb": 500
+        }
+      },
+      "error": null
+    },
+    "needs": [
+      {
+        "id": "ask:claude:sub1",
+        "t": 1796099985.0,
+        "kind": "ask",
+        "agent_id": "claude:sub1",
+        "text": "Confirm beta schema choice",
+        "lane_id": "/workspace/beta"
+      }
+    ],
+    "log": [
+      {
+        "t": 1796099940.0,
+        "kind": "commit",
+        "level": "ok",
+        "lane": "alpha",
+        "text": "Committed alpha refactor"
+      }
+    ],
+    "cost": {
+      "plans": [
+        {
+          "id": "claude",
+          "label": "Claude",
+          "week_used": 42,
+          "reset_in_h": 18,
+          "per_hour": 1.1,
+          "hours_left": 18,
+          "before_reset": true
+        },
+        {
+          "id": "codex",
+          "label": "Codex",
+          "week_used": 35,
+          "reset_in_h": 72,
+          "per_hour": 0.8,
+          "hours_left": 72,
+          "before_reset": true
+        }
+      ],
+      "tokens": [
+        {
+          "id": "hermes:main",
+          "family": "hermes",
+          "model": "hermes-3-70b",
+          "lane": "notes",
+          "tokens": {
+            "in": 4200,
+            "out": 950,
+            "cache_read": 18000
+          }
+        },
+        {
+          "id": "hermes:sub1",
+          "family": "hermes",
+          "model": "hermes-3-70b",
+          "lane": "alpha",
+          "tokens": {
+            "in": 1800,
+            "out": 420,
+            "cache_read": 6200
+          }
+        },
+        {
+          "id": "gpt:alpha",
+          "family": "gpt",
+          "model": "gpt-5.3-codex",
+          "lane": "alpha",
+          "tokens": {
+            "in": 3100,
+            "out": 1120,
+            "cache_read": 24000
+          }
+        },
+        {
+          "id": "gpt:beta",
+          "family": "gpt",
+          "model": "gpt-5.3-codex",
+          "lane": "beta",
+          "tokens": {
+            "in": 2600,
+            "out": 840,
+            "cache_read": 15400
+          }
+        },
+        {
+          "id": "claude:beta",
+          "family": "claude",
+          "model": "claude-opus-4-6",
+          "lane": "beta",
+          "tokens": {
+            "in": 5400,
+            "out": 1640,
+            "cache_read": 42000
+          }
+        },
+        {
+          "id": "claude:sub1",
+          "family": "claude",
+          "model": "claude-haiku-4-5",
+          "lane": "beta",
+          "tokens": {
+            "in": 980,
+            "out": 260,
+            "cache_read": 4100
+          }
+        },
+        {
+          "id": "agy:gamma",
+          "family": "agy",
+          "model": "gemini-3-pro",
+          "lane": "gamma",
+          "tokens": {
+            "in": 3900,
+            "out": 910,
+            "cache_read": 19500
+          }
+        },
+        {
+          "id": "agy:sub1",
+          "family": "agy",
+          "model": "gemini-3-flash",
+          "lane": "gamma",
+          "tokens": {
+            "in": 1100,
+            "out": 310,
+            "cache_read": 5200
+          }
+        }
+      ]
+    },
+    "crons": {
+      "rows": [
+        {
+          "id": "cron-notes-index",
+          "owner": "Hermes",
+          "name": "Refresh notes index",
+          "schedule": "*/15 * * * *",
+          "enabled": true,
+          "next": 1796100600.0,
+          "last": 1796099700.0,
+          "status": "ok",
+          "model": "hermes-3-70b",
+          "provider": "Hermes"
+        },
+        {
+          "id": "cron-alpha-check",
+          "owner": "Codex",
+          "name": "Nightly alpha lint",
+          "schedule": "0 * * * *",
+          "enabled": true,
+          "next": 1796101800.0,
+          "last": 1796098200.0,
+          "status": "ok",
+          "model": "gpt-5.3-codex",
+          "provider": "OpenAI"
+        }
+      ]
+    }
+  },
+  "crons": [
+    {
+      "id": "cron-notes-index",
+      "owner": "Hermes",
+      "name": "Refresh notes index",
+      "schedule": "*/15 * * * *",
+      "enabled": true,
+      "next": 1796100600.0,
+      "last": 1796099700.0,
+      "status": "ok",
+      "model": "hermes-3-70b",
+      "provider": "Hermes"
+    },
+    {
+      "id": "cron-alpha-check",
+      "owner": "Codex",
+      "name": "Nightly alpha lint",
+      "schedule": "0 * * * *",
+      "enabled": true,
+      "next": 1796101800.0,
+      "last": 1796098200.0,
+      "status": "ok",
+      "model": "gpt-5.3-codex",
+      "provider": "OpenAI"
+    }
+  ]
+}
