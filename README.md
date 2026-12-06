@@ -1,23 +1,28 @@
-# Brain
+<p align="center"><img src="media/banner.png" width="100%" alt="Brain: a live galaxy of your code and notes, with your AI coding agents working around it (file names blurred)"></p>
 
-Brain renders a live galaxy of your projects and notes, with AI coding agents flying around it as ships and shuttles.
+**What it is.** A live map of everything your AI coding agents are doing. Your repos and notes become a galaxy of files; each agent (Claude Code, Codex, Gemini/Antigravity, Hermes) sits on a ring around it.
 
-## Overview
+**What it does.** You see, at a glance, which agent is thinking, which is working and which is idle, and exactly which files each one is reading and writing right now: shuttles fly from the agent to the file and back. Run five agents at once and you can still tell who is doing what.
 
-- **Live file galaxy:** Git repositories and note trees appear as star clusters with real-time file read/write activity, confirmed-edit halos, and pan/zoom navigation.
-- **Agent ring & waveforms:** Active agents dock around an outer ring featuring segmented **think/work ripple waveforms** and a smooth **bell-curve wave** driven by live agent phase and tool activity.
-- **Activity-driven ring temperature:** The ring warms and cools with concurrent activity, configurable via the **Agents per temp** control and live **Temp** readout.
-- **Cord galaxy skin:** Toggle between the **Classic** galaxy and the **Cord** galaxy skin for luminous curved cluster edges and matched palette styling.
-- **Shuttles & cords:** **Shuttles** mode (default) animates wiggly sub-shuttle ropes with smooth bead shuttles between agents and files; switch to **Cord** mode anytime from the top bar.
-- **Top HUD bar controls:** Quick toggles for camera fit (`Retrieve`), `Ring`, `Agents per temp`, live `Temp` readout, `Cords`, `Activity: Shuttles | Cord`, `Galaxy: Classic | Cord`, and side-panel visibility.
+**Why it matters.** Agents work fast and in parallel, and a terminal scroll can't show that. Brain turns it into something you can watch from across the room, and nothing leaves your machine: it only reads local session logs and serves them on 127.0.0.1.
 
-## Screenshots / Demo
+<p align="center"><img src="docs/screenshot.png" width="100%" alt="Brain running with several agents active (file names blurred)"></p>
 
-![Brain: a live galaxy of your codebase with AI agents on the ring (file names blurred)](docs/screenshot.png)
+## Highlights
 
-Installing with an AI agent? Point it at [INSTALL-FOR-AI.md](INSTALL-FOR-AI.md).
+| | |
+|---|---|
+| **4** agent tools supported, each optional | **0** network calls: local logs in, local window out |
+| **Bars out** = thinking, **bars in** = working, **none** = idle | Ring speeds up and tightens as more agents work |
+| **2** viewers: native OpenGL and web | **320** tests passing |
 
-See [ROADMAP.md](ROADMAP.md) for planned features.
+## How it works
+
+![Architecture: local agent session logs and repos feed optional collectors, a local server, and the native and web viewers](docs/diagrams/architecture.png)
+
+Each collector reads one source on your machine (an agent tool's session logs, running processes, or your git repos and note folders) and works out which agent is thinking, working or idle and which files it touches. A small local server merges that into one live snapshot every two seconds, and the viewers draw it: the galaxy of files, the agent ring with its think/work bars, and the shuttles between them. Missing a tool? Its collector switches itself off. Diagram source: [docs/diagrams/architecture.drawio](docs/diagrams/architecture.drawio).
+
+Installing with an AI agent? Point it at [INSTALL-FOR-AI.md](INSTALL-FOR-AI.md). Planned features: [ROADMAP.md](ROADMAP.md).
 
 ## Install & Run
 

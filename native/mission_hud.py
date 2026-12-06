@@ -127,7 +127,7 @@ def left_panel(hud, panels, x0, bottom, top, now, panel_width=LEFT_WIDTH):
         p.text('Disk free · ' + ' · '.join(parts), x, y, width, TEXT, 9)
         y -= 15
     if machine.get('error'):
-        p.text(f"machine-admit: {machine['error']}", x, y, width, LEVEL_RGB['warn'] + (255,), 8)
+        p.text(f"machine status: {machine['error']}", x, y, width, LEVEL_RGB['warn'] + (255,), 8)
         y -= 14
     rows = machine.get('rows') or []
     if not rows:
