@@ -13,7 +13,7 @@ Brain renders a live galaxy of your projects and notes, with AI coding agents fl
 
 ## Screenshots / Demo
 
-> **Placeholder:** Screenshots and an animated GIF of the native galaxy viewer, agent ring waveforms, and Cord galaxy skin will be added here before release.
+![Brain: a live galaxy of your codebase with AI agents on the ring (file names blurred)](docs/screenshot.png)
 
 Installing with an AI agent? Point it at [INSTALL-FOR-AI.md](INSTALL-FOR-AI.md).
 
