@@ -22,7 +22,7 @@ SOURCE_DIRS = {'Source', 'tools', 'docs', 'Config'}
 
 STATE_DIRS = {'.gemini', '.hermes', '.codex', '.claude'}
 EXCLUDED = {'.git', 'Intermediate', 'Binaries', 'Saved', 'DerivedDataCache',
-            '__pycache__', 'node_modules', '.venv', 'venv', '.lane', 'Content', 'Engine', '.trash'} | STATE_DIRS
+            '__pycache__', 'node_modules', '.venv', 'venv', '.lane', 'Content', 'Engine', '.obsidian', '.trash'} | STATE_DIRS
 
 
 def is_state_path(path):

@@ -68,7 +68,7 @@ metadata changes only on polls, with no Python bead interpolation per frame. The
 The galaxy renders at 10 fps; unfocused views at 5 fps. Force steps run at
 most 10 Hz and sleep after settling. The HUD texture refreshes at 1 Hz and text
 properties only update when changed. The sidebar retains status, elapsed time,
-targets, tools, subagents and built files. The viewer never edits source files.
+targets, tools, subagents and built files. The viewer never edits source files. Toggle **Labels** (or press **L**) to hide displayed labels and private text before sharing a screen. The local API/cache still contains telemetry; this is not access control. Compact polling reuses topology until it changes, and inactive file nodes decay in the shader.
 
 `unreal_test_running` pauses simulation and rendering only when the top-left
 “Pause during Unreal tests” switch is ON. It defaults OFF; a grey note shows

@@ -290,9 +290,9 @@ def test_gateway_session_stays_visible_and_emits_file_events(tmp_path):
         ('hermes:gw', '#FFD400', True, None)]
     assert [e['op'] for e in report['events']] == ['read', 'read', 'write', 'write', 'read']
     assert all(e['agent_id'] == 'hermes:gw' for e in report['events'])
-    # The gateway keeps an inactive session visible beyond the transcript window.
+    # A live gateway does not refresh activity evidence or prevent decay.
     later = c.poll(NOW + 10000)
-    assert brain.visible_agents(merged({'hermes': later}, NOW + 10000).agents.values(), NOW + 10000)[0]['id'] == 'hermes:gw'
+    assert not brain.visible_agents(merged({'hermes': later}, NOW + 10000).agents.values(), NOW + 10000)
     (gateway / 'cmdline').unlink()
     assert not brain.visible_agents(merged({'hermes': c.poll(NOW + 10001)}, NOW + 10001).agents.values(), NOW + 10001)
 

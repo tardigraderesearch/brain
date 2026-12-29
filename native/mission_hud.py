@@ -76,7 +76,7 @@ class Panels:
         self.texts, self.rects, self.hits = [], [], []
 
     def text(self, value, x, y, width, color=TEXT, size=9):
-        if value:
+        if value and getattr(self.hud, 'labels_enabled', True):
             self.texts.append((fit(value, width, size), x, y, size, color))
 
     def rect(self, x, y, w, h, color):

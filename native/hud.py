@@ -21,6 +21,7 @@ MIN_MAP = 320           # logical px; below this the panel becomes a full-width 
 ACTIVITY_MODE_VERSION = 2
 GALAXY_SKIN_VERSION = 1
 AGENTS_PER_TEMP_VERSION = 1
+LABELS_ENABLED_VERSION = 1
 COLORS = {'hermes': (255, 212, 0), 'gpt': (255, 255, 255),
           'claude': (255, 138, 0), 'agy': (47, 139, 255)}
 FAMILY = {'hermes': 'Hermes', 'gpt': 'Codex', 'claude': 'Claude', 'agy': 'Antigravity'}
@@ -405,6 +406,7 @@ class HUD(Readout):
         self.panels = dict(left=True, board=True, right=False, ring=True, ring_cords=True, lane_cords=True)
         self.activity_mode = 'shuttles'
         self.galaxy_skin = 'classic'
+        self.labels_enabled = True
         self.agents_per_temp = 1
         self._synced_ring_temp = None
         self._synced_active_agents = None
@@ -429,6 +431,9 @@ class HUD(Readout):
             skin = data.get('galaxy_skin')
             if data.get('galaxy_skin_version') == GALAXY_SKIN_VERSION and skin in ('classic', 'cord'):
                 self.galaxy_skin = skin
+            raw_labels = data.get('labels_enabled')
+            if data.get('labels_enabled_version') == LABELS_ENABLED_VERSION and isinstance(raw_labels, bool):
+                self.labels_enabled = raw_labels
             raw_apt = data.get('agents_per_temp')
             if (
                 data.get('agents_per_temp_version') == AGENTS_PER_TEMP_VERSION
@@ -481,6 +486,19 @@ class HUD(Readout):
     def set_galaxy_skin(self, skin):
         if skin in ('classic', 'cord') and self.galaxy_skin != skin:
             self.galaxy_skin = skin
+            self.save_preferences()
+
+    def toggle_labels(self):
+        self.labels_enabled = not self.labels_enabled
+        if not self.labels_enabled:
+            self.tooltip = None
+        self.save_preferences()
+
+    def set_labels_enabled(self, enabled):
+        if isinstance(enabled, bool) and self.labels_enabled != enabled:
+            self.labels_enabled = enabled
+            if not self.labels_enabled:
+                self.tooltip = None
             self.save_preferences()
 
     def set_agents_per_temp(self, value):
@@ -557,6 +575,8 @@ class HUD(Readout):
             data['activity_mode_version'] = ACTIVITY_MODE_VERSION
             data['galaxy_skin'] = self.galaxy_skin
             data['galaxy_skin_version'] = GALAXY_SKIN_VERSION
+            data['labels_enabled'] = bool(self.labels_enabled)
+            data['labels_enabled_version'] = LABELS_ENABLED_VERSION
             data.pop('ring_temp', None)
             data['agents_per_temp'] = int(self.agents_per_temp)
             data['agents_per_temp_version'] = AGENTS_PER_TEMP_VERSION
@@ -656,6 +676,8 @@ class HUD(Readout):
         return max(1, int(self.panel_left(width)))
 
     def pause_at(self, x, y, height):
+        if not self.labels_enabled:
+            return False
         x, y, height = (v / self.font_scale for v in (x, y, height))
         return 16 <= x <= 240 and height - 98 <= y <= height - 76
 
@@ -691,6 +713,10 @@ class HUD(Readout):
         item = self.item_at(x, y)
         return item[1] if item and item[0] == 'galaxy_skin' else None
 
+    def labels_at(self, x, y):
+        item = self.item_at(x, y)
+        return item[1] if item and item[0] == 'labels' else None
+
     def agents_per_temp_at(self, x, y):
         item = self.item_at(x, y)
         return item[1] if item and item[0] == 'agents_per_temp' else None
@@ -719,7 +745,7 @@ class HUD(Readout):
         window = self.window
         projection = window.projection
         scale = self.font_scale
-        signature = (width, height, scale, self.pixel_ratio, selected)
+        signature = (width, height, scale, self.pixel_ratio, selected, self.labels_enabled)
         if signature != getattr(self, '_dimensions', None):
             self._dimensions = signature
             self._draw_at = -float('inf')
@@ -760,7 +786,8 @@ class HUD(Readout):
             return mission.texts + texts, mission.rects + rects, mission.hits + hits
         compact = geo['left'] is not None     # needs/landed/quota live in the left panel
         def text(value, x, y, color=(190, 207, 228, 255), size=9):
-            texts.append((fit(value, right - x, size), x, y, size, color))
+            if self.labels_enabled:
+                texts.append((fit(value, right - x, size), x, y, size, color))
         y = height - 20
         if not compact:
             text(self.quota_line(), left + 15, y, (150, 170, 196, 255), 9)
@@ -800,7 +827,9 @@ class HUD(Readout):
         details = self.hover or selected
         detail_agent = self.agents.get(details, (None,))[0] if details else None
         lane_card = mh.find_lane(self.data, self.selected_lane) if self.selected_lane and not detail_agent else None
-        if detail_agent:
+        if not self.labels_enabled:
+            detail = []
+        elif detail_agent:
             detail = self.full_detail_lines(detail_agent, epoch) if compact or self.data.get('mission') else self.detail_lines(detail_agent)
         elif lane_card:
             detail = mh.lane_detail_lines(lane_card, epoch)
@@ -849,7 +878,8 @@ class HUD(Readout):
             graph_x, graph_w = right - 130, 120
             word_width = graph_x - x - 10
             def tile_text(value, yy, size, tint):
-                texts.append((fit(value, word_width, size * 1.45), x, yy, size, tint))
+                if self.labels_enabled:
+                    texts.append((fit(value, word_width, size * 1.45), x, yy, size, tint))
             family = FAMILY.get(a.get('family'), a.get('family') or '?')
             title = a.get('label') or family
             lane = a.get('lane') or 'Unknown lane'
@@ -886,7 +916,7 @@ class HUD(Readout):
             evidence = ' (job-reported)' if b.get('evidence') == 'job-reported' else ''
             value = f"{PurePosixPath(b['path']).name} · {who}{evidence} · {ago(epoch - b.get('last_t', epoch))} ago"
             text(value, left + 22, y, (160, 170, 186, 180) if deleted is not None else (190, 207, 228, 255), 8)
-            if deleted is not None:
+            if deleted is not None and self.labels_enabled:
                 rects.append((left + 22, y + 4, min(span, len(value) * 5), 1, (215, 140, 130, 230)))
             y -= 15
         if detail:
@@ -901,7 +931,7 @@ class HUD(Readout):
 
     def _append_ring_card(self, texts, rects, geo, height, epoch):
         """Floating hover details card inside the map area for the hovered ring segment."""
-        if not self.ring_hover:
+        if not self.labels_enabled or not self.ring_hover:
             return
         entry = self.agents.get(self.ring_hover)
         if not entry:
@@ -943,7 +973,7 @@ class HUD(Readout):
 
     def toggles(self, panels, geo, width, height):
         """Clickable map controls at the top right of the map:
-        Retrieve · Ring · Agents per temp · Temp readout · Cords · Lane cords · Activity · Galaxy · [ Left · B Board · ] Tiles."""
+        Retrieve · Ring · Agents per temp · Temp readout · Cords · Lane cords · Activity · Galaxy · Labels · [ Left · B Board · ] Tiles."""
         self._top_bar_bottom = height - 34.
         if geo['right'] == 0:
             return
@@ -964,6 +994,7 @@ class HUD(Readout):
             ('toggle', 'lane_cords', 'Lane cords', True, 10.6),
             ('activity_mode', 'toggle', 'Activity: Shuttles | Cord', None, 17.2),
             ('galaxy_skin', 'toggle', 'Galaxy: Classic | Cord', None, 16.5),
+            ('labels', 'toggle', 'Labels: On | Off', None, 13.1),
             ('toggle', 'left', '[ Left', True, 10.6 if 'left' in hidden else 8.2),
             ('toggle', 'board', 'B Board', True, 12.1 if 'board' in hidden else 8.8),
             ('toggle', 'right', '] Tiles', False, 11.4 if 'right' in hidden else 8.8),
@@ -1060,6 +1091,20 @@ class HUD(Readout):
                     bar_text('Cord', bx + 12.40 * sz, y_txt, 3.0 * sz,
                              (235, 244, 255, 255) if is_cord else (130, 140, 155, 255))
                     panels.hits.append((bx, y_bot, bx + cw, y_top, 'galaxy_skin', 'toggle'))
+                elif kind == 'labels':
+                    on = self.labels_enabled
+                    panels.rect(bx, y_bot, cw, ctrl_h, (22, 32, 46, 225))
+                    bar_text('Labels:', bx + 0.65 * sz, y_txt, 4.9 * sz, (175, 192, 214, 255))
+                    panels.rect(bx + 5.55 * sz, y_bot + inset_y, 2.80 * sz, inner_h,
+                                (52, 86, 128, 240) if on else (30, 38, 50, 190))
+                    bar_text('On', bx + 6.20 * sz, y_txt, 2.0 * sz,
+                             (235, 244, 255, 255) if on else (130, 140, 155, 255))
+                    bar_text('|', bx + 8.60 * sz, y_txt, 1.0 * sz, (110, 125, 145, 255))
+                    panels.rect(bx + 9.15 * sz, y_bot + inset_y, 3.30 * sz, inner_h,
+                                (30, 38, 50, 190) if on else (52, 86, 128, 240))
+                    bar_text('Off', bx + 9.75 * sz, y_txt, 2.5 * sz,
+                             (130, 140, 155, 255) if on else (235, 244, 255, 255))
+                    panels.hits.append((bx, y_bot, bx + cw, y_top, 'labels', 'toggle'))
                 else:
                     on = self.panels.get(name, default)
                     word = 'no room' if name in hidden else ('on' if on else 'off')
@@ -1147,7 +1192,7 @@ class HUD(Readout):
         self.hit_rows = hits
         data = self.data
         epoch = self.epoch(now)
-        if left > 0:
+        if left > 0 and self.labels_enabled:
             text(f"{len(data.get('nodes', []))} nodes · {len(data.get('links', []))} links · {len(data.get('agents', []))} agents", 16, height - 25)
             events = sum(0 <= epoch - e['t'] <= 60 for e in data.get('events', []))
             age = 'never' if self.received is None else f'{now - self.received:.1f}s ago'

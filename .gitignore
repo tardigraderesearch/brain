@@ -2,3 +2,14 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+
+# Local runtime / capture artifacts (the tracked offline fixtures are synthetic).
+.cache/
+.lane/
+.env
+.env.local
+*.log
+/docs-ref-*.png
+/docs-ref-*.jpg
+/native/tests/live_desktop.png
+/tests/screenshots/

@@ -4,7 +4,7 @@
 
 **What it does.** You see, at a glance, which agent is thinking, which is working and which is idle, and exactly which files each one is reading and writing right now: shuttles fly from the agent to the file and back. Run five agents at once and you can still tell who is doing what.
 
-**Why it matters.** Agents work fast and in parallel, and a terminal scroll can't show that. Brain turns it into something you can watch from across the room, and nothing leaves your machine: it only reads local session logs and serves them on 127.0.0.1.
+**Why it matters.** Agents work fast and in parallel, and a terminal scroll can't show that. Brain turns it into something you can watch from across the room, and the Brain server reads local telemetry and serves it on 127.0.0.1. It does not upload your logs; optional provider quota commands and the underlying agent CLIs may contact their providers.
 
 <p align="center"><img src="docs/screenshot.png" width="100%" alt="Brain running with several agents active (file names blurred)"></p>
 
@@ -12,9 +12,9 @@
 
 | | |
 |---|---|
-| **4** agent tools supported, each optional | **0** network calls: local logs in, local window out |
+| **4** agent tools supported, each optional | **Local-only** Brain server: no telemetry upload |
 | **Bars out** = thinking, **bars in** = working, **none** = idle | Ring speeds up and tightens as more agents work |
-| **2** viewers: native OpenGL and web | **320** tests passing |
+| **2** viewers: native OpenGL and web | Automated Python and JavaScript tests |
 
 ## How it works
 
@@ -54,8 +54,9 @@ Brain discovers activity across:
 
 - **Claude Code** (`~/.claude/projects`)
 - **Codex** (`~/.codex/sessions`, `~/.codex/state_5.sqlite`)
-- **Antigravity** (`~/.gemini/antigravity-cli`)
+- **Antigravity** (`~/.gemini/antigravity-cli` and the local desktop conversation database)
 - **Hermes** (`~/.hermes/state.db`, `~/.hermes/runtime/active_sessions.json`)
+- **Explicit local activity:** Dot worker lifecycle records and optional CLI request metadata (no prompt or command serialization).
 - **System & repositories:** Linux processes (`/proc`) and Git/file trees
 
 Every collector is optional and degrades gracefully when a tool or directory is absent.
@@ -87,6 +88,8 @@ agy = true
 hermes = true
 git = true
 mission = true
+dot = true
+requests = true
 
 # Optional Antigravity tmux integration
 agy_tmux_session = "agy"
@@ -104,6 +107,15 @@ systemd_timers = true
 - `BRAIN_CONFIG` — path to an alternate `config.toml` file.
 - `BRAIN_<KEY>` — overrides any `[paths]` key in uppercase (for example: `BRAIN_PROJECTS`, `BRAIN_VAULT`, `BRAIN_WORKTREES`, `BRAIN_TRUNK`, `BRAIN_MAIN_REPO`, `BRAIN_COMMAND_DIR`, `BRAIN_WATCH_LOG`, `BRAIN_EXTRA_ROOTS`, `BRAIN_ADMIT_CMD`, `BRAIN_LIVE_EDITOR_MARKER`, `BRAIN_DATA_DISK`).
 - `BRAIN_<COLLECTOR>` — overrides `[collectors]` switches (for example: `BRAIN_CLAUDE`, `BRAIN_CODEX`, `BRAIN_AGY`, `BRAIN_HERMES`, `BRAIN_GIT`, `BRAIN_MISSION`). Values `0`, `false`, `no`, or `off` disable the collector.
+
+## New in this update
+
+- The native **Labels** switch (or **L**) hides the displayed private labels, details and file names for screen sharing. It does not remove data from the local API or stored cache, and is not an access-control boundary.
+- Files age out after two hours without relevant activity; unresolved needs stay pinned. Dormant agent display decays rather than showing a stale worker as active. Compact native polls reuse the topology until it changes.
+- Desktop Antigravity conversations, summary-only CLI workers, and local lifecycle records are represented separately; a PID alone is not evidence of file operations.
+- Optional local quota readers validate complete results and retain the last good reading on failure. Run Antigravity's native zero-inference quota refresh explicitly: `tools/agy_usage_capture.sh` (no pane argument). The provider's own CLI can contact its account service. For Claude Code only, dedicate a separate idle tmux session to quota checks and explicitly invoke `python3 tools/claude_usage_refresh.py --session my-quota-session`. This uses the built-in Usage screen, never a worker or a model prompt. Do not point it at an active conversation.
+- Explicit worker labels and CLI metadata are local in `~/.cache/brain/dot-status` and `~/.cache/brain/llm-requests`. Use short nonsensitive labels: `python3 tools/dot_status.py --id demo --status running --label "Demo worker"` and later publish its real terminal status; `python3 tools/llm_run.py --provider local --model demo --label "Demo command" -- python3 -c 'print("demo")'`. The latter runs the command you explicitly supply; Brain does not serialize the command, prompt, output, or environment. These optional collectors can be disabled with `BRAIN_DOT=0` or `BRAIN_REQUESTS=0`.
+- The local dashboard can show filenames and task labels from local logs. Do not expose it externally or commit its generated caches, screenshots, or raw session exports. The tracked test fixtures are synthetic; the existing public README images are unchanged.
 
 ## Licence
 

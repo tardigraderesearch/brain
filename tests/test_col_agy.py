@@ -252,6 +252,26 @@ class AntigravityTests(unittest.TestCase):
         self.assertTrue(self.collector.poll(self.now)['errors'])
 
 
+    def test_summary_only_worker_has_title_parent_and_stable_evidence(self):
+        self.root.mkdir(parents=True, exist_ok=True)
+        db = self.root / 'conversation_summaries.db'
+        with sqlite3.connect(db) as con:
+            con.execute('CREATE TABLE conversation_summaries (conversation_id, title, agent_name, '
+                        'parent_conversation_id, last_modified_time, workspace_uris, status)')
+            con.execute('INSERT INTO conversation_summaries VALUES (?,?,?,?,?,?,?)',
+                        ('worker', 'Review files', 'reader', 'main', self.now-60,
+                         json.dumps([str(self.home)]), 'RUNNING'))
+        before = db.read_bytes()
+        first = self.collector.poll(self.now)
+        worker = next(a for a in first['agents'] if a['id'] == 'agy:worker')
+        self.assertEqual((worker['label'], worker['task'], worker['parent']),
+                         ('reader', 'Review files', 'agy:main'))
+        self.assertTrue(worker['alive'])
+        later = self.collector.poll(self.now+100)
+        self.assertEqual(later['agents'][0]['last_evidence'], worker['last_evidence'])
+        self.assertEqual(self.collector.poll(self.now+7200)['agents'], [])
+        self.assertEqual(db.read_bytes(), before)
+
 if __name__ == '__main__':
     unittest.main()
 

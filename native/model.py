@@ -241,12 +241,13 @@ class Layout:
 class Scene:
     def __init__(self, ring_enabled=False, ring_cords_enabled=True, lane_cords_enabled=True,
                  activity_mode='shuttles', ring_temp=None, galaxy_skin='classic',
-                 agents_per_temp=DEFAULT_AGENTS_PER_TEMP):
+                 agents_per_temp=DEFAULT_AGENTS_PER_TEMP, labels_enabled=True):
         self.ring_enabled = ring_enabled
         self.ring_cords_enabled = bool(ring_cords_enabled)
         self.lane_cords_enabled = bool(lane_cords_enabled)
         self.activity_mode = 'cord' if activity_mode == 'cord' else 'shuttles'
         self.galaxy_skin = 'cord' if galaxy_skin == 'cord' else 'classic'
+        self.labels_enabled = bool(labels_enabled)
         self.agent_ring = AgentRing(temp=ring_temp, agents_per_temp=agents_per_temp)
         self.ring_hover = None
         self.epoch = None
@@ -402,7 +403,8 @@ class Scene:
         data = parse_contract(raw, self.deleted_paths, self.graph_cache)
         signature = [(c['id'], c['anchor']) for c in data['clusters']]
         changed = self.data is None or signature != [(c['id'], c['anchor']) for c in self.data['clusters']]
-        topology = lambda d: (d['nodes'], d['links'], d['clusters'])
+        topology = lambda d: ([(n['id'], n['cluster']) for n in d['nodes']],
+                              d['links'], d['clusters'])
         if self.data is None or topology(data) != topology(self.data):
             self.layout = Layout(data, self.layout)
         if self.data is not None:
@@ -968,7 +970,8 @@ class Scene:
 
     def ring_opacity(self, aid):
         _, born, gone = self.ring_agents[aid]
-        return max(0., min(1., (self.time - born) / .4)) if gone is None else max(0., 1. - (self.time - gone) / 1.5)
+        opacity = max(0., min(1., (self.time - born) / .4)) if gone is None else max(0., 1. - (self.time - gone) / 1.5)
+        return opacity * self.ring_agents[aid][0].get('decay_opacity', 1.)
 
     def flat_agent_positions(self):
         """Vectorized angular interpolation; departed slots never delay ring closure."""
@@ -1050,6 +1053,7 @@ class Scene:
         if self.ring_enabled:
             xyz = self._ring_xyz
             alphas = getattr(self, '_ring_alphas', np.ones(len(xyz), dtype=float))
+            alphas = alphas * np.asarray([self.ring_agents.get(aid, ({},))[0].get('decay_opacity', 1.) for aid in self._ring_ids])
             norm = np.maximum(np.linalg.norm(xyz, axis=1)[:, None], .001) if len(xyz) else np.zeros((0, 1))
             direction = xyz / norm if len(xyz) else xyz * 0
             return xyz, alphas, 0.5 + 0.5 * alphas, direction, np.zeros(len(xyz))
@@ -1063,6 +1067,7 @@ class Scene:
         direction = self._ring_xyz / np.maximum(np.linalg.norm(self._ring_xyz, axis=1)[:, None], .001)
         xyz = self._ring_xyz + direction * distance[:, None]
         opacity = np.where(departing, 1 - fade, np.clip((self.time - self._ring_born) / .4, 0, 1))
+        opacity *= np.asarray([self.ring_agents[aid][0].get('decay_opacity', 1.) for aid in self._ring_ids])
         shrink = np.where(departing, 1 - .9 * progress, 1 - .5 * arrival)
         return xyz, opacity, shrink, direction, progress
 

@@ -335,3 +335,14 @@ def test_unknown_clusters_are_dropped_and_counted_with_cache():
         assert [n['id'] for n in result['nodes']] == ['/good']
         assert result['dropped_unknown_cluster_nodes'] == 1
         assert result['links'] == []
+
+
+def test_touch_metadata_does_not_rebuild_layout(data):
+    import copy
+    scene = Scene()
+    scene.update(data)
+    layout = scene.layout
+    newer = copy.deepcopy(data)
+    newer['nodes'][0]['last_touch'] = 123
+    scene.update(newer)
+    assert scene.layout is layout

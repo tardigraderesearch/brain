@@ -4,6 +4,7 @@ import sys
 sys.dont_write_bytecode = True
 import argparse
 import gzip
+import hashlib
 from collections import Counter
 import json
 import math
@@ -17,11 +18,11 @@ import graphdata
 from graphwatch import GraphWatch
 from unreal import unreal_test_running
 from usage import Usage
-from collectors import agy, hermes, codex, claude
+from collectors import agy, hermes, codex, claude, dot, requests
 from collectors.git_heads import GitHeads
 from mission import Mission
 from startup_metrics import stage
-from urllib.parse import unquote
+from urllib.parse import unquote, parse_qs, urlsplit
 from agent_editor import open_agent_async, resolve_directory
 
 from brain_config import HOME, enabled
@@ -32,6 +33,18 @@ AGENT_DEFAULTS = dict(task=None, cwd=None, branch=None, lane=None, lane_id=None,
 QUIET_STATES = ('ready', 'quiet', 'lost', 'finished', 'cancelled')
 RECEIPTS_KEPT = 40
 STALE_GRACE = 300
+FILE_DECAY_SECONDS = 7200
+AGENT_DORMANT_SECONDS = 1800
+AGENT_DECAY_SECONDS = 7200
+FILES_PER_CLUSTER = 150
+
+
+def valid_file_touches(value):
+    """Ignore malformed local cache entries; timestamps are finite numbers only."""
+    if not isinstance(value, dict):
+        return {}
+    return {path: stamp for path, stamp in value.items()
+            if isinstance(path, str) and type(stamp) in (int, float) and math.isfinite(stamp)}
 
 
 def expire_built(built, now, exists=os.path.exists):
@@ -117,9 +130,15 @@ def visible_agents(agents, now):
         if agent.get('stale') or agent.get('state') in (
                 'done', 'dead', 'finished', 'failed', 'cancelled', 'lost'):
             continue
-        recent = max((agent.get(k) or 0) for k in ('last_evidence', 'started'))
-        if agent.get('state') in ('working', 'waiting') or now - recent < 1800:
-            visible.append(dict(agent))
+        recent = max((agent.get(k) or 0) for k in ('last_evidence', 'started', 'liveness_at'))
+        age = now - recent
+        if age < AGENT_DECAY_SECONDS or agent.get('needs_you'):
+            row = dict(agent)
+            if age >= AGENT_DORMANT_SECONDS and not agent.get('needs_you'):
+                row['state'] = 'dormant'
+                row['status'] = 'idle'
+                row['decay_opacity'] = max(0.15, 1 - (age - AGENT_DORMANT_SECONDS) / (AGENT_DECAY_SECONDS - AGENT_DORMANT_SECONDS))
+            visible.append(row)
     present = {a['id'] for a in visible}
     for agent in visible:
         if agent.get('parent') not in present:
@@ -132,7 +151,7 @@ class Brain:
                  graph_cache=None, state_cache=None, snapshot_cache=None):
         self.collectors = collectors if collectors is not None else {
             name: module.Collector(home=str(HOME)) for name, module in
-            [('agy', agy), ('hermes', hermes), ('codex', codex), ('claude', claude)] if enabled(name)}
+            [('agy', agy), ('hermes', hermes), ('codex', codex), ('claude', claude), ('dot', dot), ('requests', requests)] if enabled(name)}
         self.watch = watch if watch is not None else GraphWatch([], recursive=False)
         self.build = build or isolated_graph
         self.heads = heads
@@ -150,6 +169,7 @@ class Brain:
         self.graph_ready = None
         self.graph_failure = None
         self.events = []
+        self.file_touches = {}
         self.activity = {}
         self.activity_seen = {}
         self.output_seen = {}
@@ -194,6 +214,7 @@ class Brain:
                                             and math.isfinite(ts)))):
                     self._cached_state = {
                         'agents': [dict(a) for a in cached['agents'] if isinstance(a, dict) and 'id' in a],
+                        'file_touches': valid_file_touches(cached.get('file_touches')),
                         'events': cached.get('events') if isinstance(cached.get('events'), list) else [],
                         'built': cached.get('built') if isinstance(cached.get('built'), list) else [],
                         'relationships': cached.get('relationships') if isinstance(cached.get('relationships'), list) else [],
@@ -208,6 +229,8 @@ class Brain:
             except (OSError, ValueError, TypeError):
                 pass
         self.nodes = {n['id']: n for n in self.graph['nodes'] if isinstance(n, dict) and 'id' in n}
+        self.file_touches.update(valid_file_touches((self._cached_state or {}).get('file_touches')))
+        self.file_touches.update({n['id']: n['last_touch'] for n in self.graph['nodes'] if type(n.get('last_touch')) in (int, float) and math.isfinite(n['last_touch'])})
         self.snapshot = json.dumps(self.payload(time.time(), False, self.usage_data,
             [dict(collector='graphdata', error='initializing')]), separators=(',', ':')).encode()
 
@@ -239,6 +262,7 @@ class Brain:
             },
             'state': {
                 'agents': [dict(a) for a in cached['agents'] if isinstance(a, dict) and 'id' in a],
+                'file_touches': valid_file_touches(cached.get('file_touches')),
                 'events': cached.get('events') if isinstance(cached.get('events'), list) else [],
                 'built': cached.get('built') if isinstance(cached.get('built'), list) else [],
                 'relationships': cached.get('relationships') if isinstance(cached.get('relationships'), list) else [],
@@ -266,8 +290,27 @@ class Brain:
             crons = cached['crons']
         else:
             crons = (mission.get('crons') or {}).get('rows', []) if mission else []
+        events_for_age = self.events or (cached.get('events', []) if use_cache else [])
+        touches = dict(valid_file_touches(cached.get('file_touches')))
+        touches.update(self.file_touches)
+        for event in events_for_age:
+            path, stamp = event.get('path'), event.get('t')
+            if event.get('op') in ('read', 'write') and isinstance(path, str) and type(stamp) in (int,float) and math.isfinite(stamp):
+                touches[path] = max(touches.get(path, 0), stamp)
+        # Pins may contain paths in either their structured fields or detail text.
+        pin_text = json.dumps(list(self.pins.values()) + (mission.get('needs', []) if mission else []) + (cached.get('needs_you', []) if use_cache else []))
         cluster_ids = {c['id'] for c in self.graph['clusters']}
-        nodes = [n for n in self.graph['nodes'] if n['cluster'] in cluster_ids]
+        candidates = [n for n in self.graph['nodes'] if n['cluster'] in cluster_ids and
+                      (n['id'] in touches and now - touches[n['id']] < FILE_DECAY_SECONDS or n['id'] in pin_text)]
+        candidates.sort(key=lambda n: (n['id'] in pin_text, touches.get(n['id'], 0)), reverse=True)
+        counts = Counter()
+        nodes = []
+        for n in candidates:
+            pinned = n['id'] in pin_text
+            if not pinned and counts[n['cluster']] >= FILES_PER_CLUSTER:
+                continue
+            counts[n['cluster']] += 1
+            nodes.append(dict(n, last_touch=touches.get(n['id'], 0), pinned=pinned))
         node_ids = {n['id'] for n in nodes}
         graph = dict(self.graph, nodes=nodes, links=[l for l in self.graph['links']
                                                    if l['s'] in node_ids and l['t'] in node_ids])
@@ -320,7 +363,8 @@ class Brain:
             self.receipts.pop(next(iter(self.receipts)))
         if receipt.get('level') == 'fail' or receipt.get('needs_you'):
             self.pins[rid] = dict(id=rid, t=receipt.get('t'), kind=receipt.get('kind'), text=receipt.get('text'),
-                                  agent_id=receipt.get('agent_id'), lane_id=receipt.get('lane_id'))
+                                  agent_id=receipt.get('agent_id'), lane_id=receipt.get('lane_id'),
+                                  path=receipt.get('path'), paths=receipt.get('paths'))
         else:
             self.pins.pop(rid, None)   # only the same job's later verdict resolves its pin
         if fresh and receipt.get('kind') == 'job':
@@ -449,7 +493,7 @@ class Brain:
         agents = {}
         for aid, (row, _name, _t) in self.rows.items():
             evidence = row.get('last_evidence') or row.get('started') or now
-            if 'alive' not in row and row['state'] in QUIET_STATES and not row['needs_you'] and now - evidence > 1800:
+            if 'alive' not in row and row['state'] in QUIET_STATES and not row['needs_you'] and now - evidence >= AGENT_DECAY_SECONDS:
                 continue
             if row.get('lane_id') is None:
                 row['lane'], row['lane_id'] = resolve_lane(row.get('cwd'), roots)
@@ -468,6 +512,40 @@ class Brain:
                 if not any(c['id'] == lane for c in self.graph['clusters']):
                     self.graph['clusters'].append(dict(id=lane, label=row['lane'], kind='project',
                                                        anchor=[4 + len(self.graph['clusters']) * 1.5, 0, 3], root=lane, agent_lane=True))
+        explicit = ('listen:', 'cli:')
+        tracked = {(a.get('family'), a['pid']): a for a in agents.values()
+                   if a['id'].startswith(explicit) and a.get('pid')}
+        # The exact spawned PID owns a CLI request until a real *visible*
+        # provider session has contemporaneous transcript evidence. A stale
+        # same-directory transcript or terminal child cannot erase an active
+        # request. Retain legitimate transcript identity/activity when it exists.
+        real = set()
+        visible_ids = {a['id'] for a in visible_agents(agents.values(), now)}
+        for a in agents.values():
+            key = (a.get('family'), a.get('pid'))
+            request = tracked.get(key)
+            if not request or a['id'].startswith(explicit) or ':pid:' in a['id']:
+                continue
+            if (a['id'] in visible_ids and a.get('alive') is True and
+                    (a.get('last_evidence') or 0) >= (request.get('started') or now) - 2):
+                real.add(key)
+        placeholders_by_pid = {(a.get('family'), a.get('pid')): a for a in agents.values()
+                               if ':pid:' in a['id']}
+        for aid, row in list(agents.items()):
+            key = (row.get('family'), row.get('pid'))
+            if aid.startswith(explicit):
+                if key in real:
+                    del agents[aid]
+                else:
+                    # A process placeholder provides its actual working
+                    # directory and ancestry, not transcript/file activity.
+                    proc = placeholders_by_pid.get(key)
+                    if proc:
+                        row['cwd'] = row.get('cwd') or proc.get('cwd')
+                        row['lane'], row['lane_id'] = resolve_lane(row.get('cwd'), roots)
+                        row['ancestors'] = proc.get('ancestors', [])
+            elif key in tracked and (':pid:' in aid or key not in real):
+                del agents[aid]
         by_pid = {a.get('pid'): a['id'] for a in agents.values() if a.get('pid') and a.get('alive')}
         for agent in agents.values():
             if not agent.get('parent'):
@@ -509,13 +587,15 @@ class Brain:
             if now - (rel.get('t') or now) > 21600:
                 del self.relationships[rid]
 
-    def collect(self, now, errors):
+    def collect(self, now, errors, live_clock=False):
         reports, incoming, results, rels = {}, [], [], []
         for name, collector in self.collectors.items():
             try:
                 started = time.monotonic()
                 with stage('collector_' + name):
-                    result = collector.poll(now)
+                    # A heavy preceding collector may take >30s under a native build.
+                    # Each live read gets its actual time, while tests retain injected clocks.
+                    result = collector.poll(time.time() if live_clock else now)
                 self.collector_seconds[name] = time.monotonic() - started
                 live = getattr(collector, '_live', getattr(collector, '_live_processes', []))
                 by_pid = {p['pid']: p for p in live} if isinstance(live, list) else {}
@@ -580,7 +660,8 @@ class Brain:
         self.activity_seen = {k: t for k, t in self.activity_seen.items() if now - t < 120}
 
     def poll(self, now=None):
-        now = time.time() if now is None else now
+        live_clock = now is None
+        now = time.time() if live_clock else now
         errors = []
         due = self.map_at is None or now - self.map_at >= 600
         if self.build is isolated_graph:
@@ -617,7 +698,7 @@ class Brain:
                 # Only bootstrap needs this early payload. Later rebuilds retain the
                 # last complete telemetry snapshot until reconciliation finishes.
                 if self.map_at is None:
-                    self.snapshot = json.dumps(self.payload(time.time(), False, self.usage_data, []),
+                    self.snapshot = json.dumps(self.payload(now, False, self.usage_data, []),
                                                separators=(',', ':')).encode()
                 self.watch.add_roots({str(Path(n['id']).parent) for n in self.nodes.values()})
                 self.graph_errors = []
@@ -628,7 +709,9 @@ class Brain:
         for path in list(self.dynamic_paths):
             if path not in self.nodes and self.watch.exists(path):
                 self.add_node(path)
-        reports, incoming, results, rels = self.collect(now, errors)
+        reports, incoming, results, rels = self.collect(now, errors, live_clock=True) if live_clock else self.collect(now, errors)
+        if live_clock:
+            now = time.time()
         self.merge_agents(now, reports)
         if not reports or any(result is not None for result in reports.values()):
             self._collected_once = True
@@ -637,8 +720,10 @@ class Brain:
         self.update_activity(now, incoming, results)
         incoming = self.ingest(now, incoming, results)
         self.events = sorted(self.events + incoming, key=lambda e: e['t'])[-300:]
+        self.file_touches = {p: t for p, t in self.file_touches.items() if now - t < FILE_DECAY_SECONDS}
         for event in incoming:
-            if event['op'] != 'tool':
+            if event['op'] in ('read', 'write') and isinstance(event.get('path'), str):
+                self.file_touches[event['path']] = max(self.file_touches.get(event['path'], 0), event['t'])
                 self.add_node(event['path'])
         try:
             changes = self.watch.changes()
@@ -670,12 +755,36 @@ class Brain:
             errors.append(dict(collector='unreal', error=type(exc).__name__))
         with stage('usage'):
             self.usage_data = self.usage.poll(now)
+        if live_clock:
+            now = time.time()
         data = self.payload(now, paused, self.usage_data, errors)
         raw = json.dumps(data, separators=(',', ':')).encode()
         self.snapshot = raw
         if self._collected_once and not data.get('stale'):
             self._save_snapshot_cache(raw)
             self._save_state_cache(now, data)
+
+    def poll_safely(self, now=None):
+        """poll() that never raises: a failure is reported, never hidden.
+
+        An unguarded exception used to end the polling thread silently, freezing
+        /api/brain (age grows, stale false, errors empty) while the server stayed up.
+        On failure the last successful ts is kept and the snapshot is marked stale.
+        """
+        # Preserve None for the live-clock path; deterministic callers pass a timestamp.
+        try:
+            self.poll(now)
+            return True
+        except Exception as exc:
+            error = dict(collector='brain', error=type(exc).__name__)
+        try:
+            data = json.loads(self.snapshot)
+            data.update(stale=True, errors=[e for e in data.get('errors', []) if e.get('collector') != 'brain'
+                                        and e.get('error') != 'initializing'] + [error])
+            self.snapshot = json.dumps(data, separators=(',', ':')).encode()
+        except (ValueError, TypeError, AttributeError):
+            pass
+        return False
 
     def _save_snapshot_cache(self, raw):
         if self.snapshot_cache is None:
@@ -700,6 +809,7 @@ class Brain:
             return
         state = {
             'ts': data['ts'],
+            'file_touches': self.file_touches,
             'agents': data['agents'],
             'events': data['events'],
             'built': data['built'],
@@ -747,9 +857,22 @@ def make_handler(brain, static):
             self.end_headers()
 
         def do_GET(self):
-            path = self.path.split('?',1)[0]
+            parsed = urlsplit(self.path)
+            path = parsed.path
             if path == '/api/brain':
                 body, mime = brain.snapshot, 'application/json'
+                # Opt-in compact polling leaves the frozen full-snapshot contract
+                # intact for existing web and third-party clients.
+                query = parse_qs(parsed.query, keep_blank_values=True)
+                if 'topology' in query:
+                    data = json.loads(body)
+                    topology = {k: data[k] for k in ('clusters', 'nodes', 'links')}
+                    version = hashlib.sha256(json.dumps(topology, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+                    data['topology_version'] = version
+                    if query['topology'][0] == version:
+                        for key in topology:
+                            del data[key]
+                    body = json.dumps(data, separators=(',', ':')).encode()
             elif path in ('/', '/2d', '/brain.js', '/static/brain3d.js'):
                 name = {'/': 'brain3d.html', '/2d': 'brain.html', '/brain.js': 'brain.js', '/static/brain3d.js': 'brain3d.js'}[path]
                 body = (static/name).read_bytes()
@@ -795,7 +918,7 @@ def main():
     brain = Brain(heads=heads, mission=mission)
     stop = threading.Event()
     def polling():
-        brain.poll()
+        brain.poll_safely()
         if mission:
             mission.start()
         # Watch source-bearing directories after the initial map is ready.
@@ -815,7 +938,7 @@ def main():
             return
         while not stop.is_set():
             started = time.monotonic()
-            brain.poll()
+            brain.poll_safely()
             # Poll at most every two seconds, including time spent collecting.
             if stop.wait(max(0, 2 - (time.monotonic() - started))):
                 return

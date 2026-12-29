@@ -298,7 +298,8 @@ def test_graph_published_before_collectors_watchers_and_usage():
     collector = Mock()
     b = brain.Brain({'slow': collector}, watch, lambda: graph)
     def published(*args):
-        assert json.loads(b.snapshot)['nodes'] == graph['nodes']
+        assert json.loads(b.snapshot)['nodes'] == []
+        assert json.loads(b.snapshot)['clusters'] == graph['clusters']
     watch.add_roots.side_effect = published
     def poll(now):
         published()
@@ -393,6 +394,7 @@ def test_payload_excludes_nodes_from_removed_agent_lane():
     b.graph = {'clusters': [{'id': 'vault', 'label': 'vault', 'kind': 'vault', 'anchor': [0, 0, 0]}],
                'nodes': [{'id': '/good', 'cluster': 'vault'}, {'id': '/orphan', 'cluster': '/gone'}],
                'links': [{'s': '/good', 't': '/orphan', 'kind': 'cross'}]}
+    b.file_touches = {'/good': 0, '/orphan': 0}
     payload = b.payload(0, False, {}, [])
     assert [n['id'] for n in payload['nodes']] == ['/good']
     assert payload['links'] == []
@@ -417,6 +419,7 @@ def test_restart_keeps_last_known_agents_and_graph_until_fresh_poll(tmp_path):
         events=[], errors=[],
     )
     b1 = brain.Brain({'c': col1}, watch, lambda: dict(graph1), graph_cache=graph_cache, state_cache=state_cache)
+    b1.file_touches[graph1['nodes'][0]['id']] = now
     with patch.object(brain, 'unreal_test_running', return_value=False), \
             patch.object(b1.usage, 'poll', return_value={'claude': {'week_used': 42}}):
         b1.poll(now)
@@ -484,6 +487,7 @@ def test_fake_restart_serves_persisted_snapshot_gz_immediately(tmp_path):
     mission1 = Mock()
     mission1.snapshot.return_value = dict(worktrees=[{'id': 'move1'}], crons=dict(rows=[{'id': 'c1'}]))
     b1 = brain.Brain({'c': col1}, watch, lambda: dict(graph1), mission=mission1, snapshot_cache=snapshot_cache)
+    b1.file_touches[graph1['nodes'][0]['id']] = 100
     with patch.object(brain, 'unreal_test_running', return_value=False), \
             patch.object(b1.usage, 'poll', return_value={'claude': {'week_used': 55}}):
         b1.poll(100)
@@ -530,7 +534,7 @@ def test_fake_restart_serves_persisted_snapshot_gz_immediately(tmp_path):
         assert first['stale'] is True
         assert [a['id'] for a in first['agents']] == ['claude:live-1', 'gpt:live-2']
         assert all(a['stale'] is True for a in first['agents'])
-        assert [n['id'] for n in first['nodes']] == ['/workspace/notes/note.md']
+        assert first['nodes'] == []
         assert first['usage'] == {'claude': {'week_used': 55}}
         assert first['mission'] == {'worktrees': [{'id': 'move1'}], 'crons': {'rows': [{'id': 'c1'}]}}
         assert first['crons'] == [{'id': 'c1'}]
@@ -663,6 +667,7 @@ def test_graph_rebuild_keeps_publishing_live_agents():
     with patch.object(brain, 'isolated_graph', build_slow_on_rebuild), \
             patch.object(brain, 'unreal_test_running', return_value=False):
         b = brain.Brain({'c': col}, watch, build_slow_on_rebuild)
+        b.file_touches.update({'/tmp/one.md': 100, '/tmp/two.md': 100})
         server = ThreadingHTTPServer(('127.0.0.1', 0), brain.make_handler(b, Path(__file__).parent))
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
@@ -697,3 +702,33 @@ def test_graph_rebuild_keeps_publishing_live_agents():
             server.shutdown()
             thread.join()
             server.server_close()
+
+
+def test_poll_failure_marks_snapshot_stale_and_recovers():
+    """A poll exception must report an error and stale, never re-stamp old data as fresh."""
+    watch = Mock()
+    watch.changes.return_value = dict(added=[], removed=[])
+    b = brain.Brain({}, watch, lambda: dict(clusters=[], nodes=[], links=[]))
+    with patch.object(brain, 'unreal_test_running', return_value=False), \
+            patch.object(b.usage, 'poll', return_value={}):
+        assert b.poll_safely(1000.0) is True
+        assert json.loads(b.snapshot)['ts'] == 1000.0
+        with patch.object(b, 'merge_agents', side_effect=KeyError('t')):
+            assert b.poll_safely(1002.0) is False
+        failed = json.loads(b.snapshot)
+        assert failed['ts'] == 1000.0
+        assert failed['stale'] is True
+        assert failed['errors'] == [dict(collector='brain', error='KeyError')]
+        assert b.poll_safely(1004.0) is True
+    healed = json.loads(b.snapshot)
+    assert healed['ts'] == 1004.0 and healed['errors'] == [] and healed['stale'] is False
+
+
+def test_invalid_file_touches_cache_does_not_crash(tmp_path):
+    state = tmp_path / 'state.json'
+    state.write_text(json.dumps(dict(agents=[], file_touches={'/bad': 'oops', '/nan': float('nan'), '/valid': 100.0})))
+    watch = Mock()
+    watch.changes.return_value = dict(added=[], removed=[])
+    b = brain.Brain({}, watch, lambda: dict(clusters=[], nodes=[], links=[]), state_cache=state)
+    assert b.file_touches == {'/valid': 100.0}
+    assert brain.valid_file_touches(['wrong shape']) == {}

@@ -107,6 +107,32 @@ class Usage:
                                       observed + reset_h * 3600 if observed is not None and reset_h is not None else None),
                         five_hour=window(row.get(prefix + 'five_hour'), row.get(prefix + 'five_hour_resets_at')))
         claude = plan()
+        direct_info = None
+        # A newer direct account reading replaces only Claude quota windows.
+        # Never reuse unrelated disk/Codex history or stale missing windows.
+        try:
+            with (self.home / '.hermes/state/claude-direct-usage.json').open() as stream:
+                direct = json.load(stream)
+            direct_t = timestamp(direct.get('set_at'))
+            windows = direct.get('windows')
+            if (direct.get('source') == 'claude_usage_ui' and direct_t is not None
+                    and direct_t <= now and (observed is None or direct_t > observed)
+                    and isinstance(windows, dict)):
+                def direct_window(key):
+                    item = windows.get(key, {})
+                    left = number(item.get('left')) if isinstance(item, dict) else None
+                    reset = timestamp(item.get('resets_at')) if isinstance(item, dict) else None
+                    return dict(left=left if left is not None and 0 <= left <= 100 else None,
+                                resets_at=reset)
+                weekly = direct_window('weekly')
+                if weekly['left'] is not None and weekly['resets_at'] is not None:
+                    claude = dict(weekly=weekly, five_hour=direct_window('five_hour'))
+                    if 'fable' in windows:
+                        claude['fable'] = direct_window('fable')
+                    direct_info = dict(source='claude_usage_ui', set_at=direct_t,
+                                       age_s=max(0, now-direct_t))
+        except (OSError, ValueError, TypeError, AttributeError):
+            pass
         codex = plan('codex_')
         codex_age = number(row.get('codex_age_min')) or 0
         sweep_codex_t = observed - codex_age * 60 if observed is not None else -math.inf
@@ -132,6 +158,9 @@ class Usage:
                                                        resets_at=timestamp(source.get(key + '_resets_at')))
         except (OSError, ValueError, TypeError, AttributeError):
             pass
-        return dict(claude=claude, codex=codex, agy=agy,
-                    disk=dict(home_gb=number(row.get('free_home_gb')), data_gb=number(row.get('free_data_gb'))),
-                    updated_s_ago=round(age, 1) if age is not None else None)
+        result = dict(claude=claude, codex=codex, agy=agy,
+                      disk=dict(home_gb=number(row.get('free_home_gb')), data_gb=number(row.get('free_data_gb', row.get('free_mnt_data_gb')))),
+                      updated_s_ago=round(age, 1) if age is not None else None)
+        if direct_info is not None:
+            result['claude_direct'] = direct_info
+        return result

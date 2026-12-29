@@ -1,10 +1,17 @@
 """Isolated GL contexts with deterministic cleanup, even after assertions fail."""
 import gc
+import os
 import sys
 from pathlib import Path
 
 import moderngl
+import pyglet
 import pytest
+
+# Pyglet creates a shadow window as soon as its window module is imported.
+# Configure it before test collection on machines without a graphical session.
+if not os.environ.get('DISPLAY') and not os.environ.get('WAYLAND_DISPLAY'):
+    pyglet.options['headless'] = True
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 

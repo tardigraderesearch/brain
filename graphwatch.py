@@ -16,7 +16,7 @@ from startup_metrics import stage
 
 EXCLUDED = {'.git', 'Intermediate', 'Binaries', 'Saved', 'DerivedDataCache',
             '__pycache__', 'node_modules', '.venv', 'venv', '.lane', 'Content', 'Engine',
-            '.trash'}
+            '.obsidian', '.trash'}
 SUFFIXES = {'.c', '.cc', '.cpp', '.cxx', '.h', '.hh', '.hpp', '.hxx', '.py',
             '.md', '.txt', '.ini', '.json', '.yaml', '.yml', '.toml', '.js',
             '.jsx', '.ts', '.tsx', '.html', '.css', '.sh', '.cs', '.usf',

@@ -72,16 +72,87 @@ def test_bounded_tail(tmp_path):
     assert tail(path, 32) == ['{"ok": true}']
 
 
-def test_capture_skips_busy_pane(tmp_path, monkeypatch):
-    import os
+def test_available_windows_never_borrow_reset():
+    fixture = """GEMINI MODELS
+Weekly Limit Remaining 72.34%
+Refreshes in 3d 2h 11m
+Five Hour Limit Remaining 100%
+Quota available
+CLAUDE AND GPT MODELS
+Weekly Limit Remaining 65.21%
+Refreshes in 2d 4h 8m
+Five Hour Limit Remaining 100%
+Quota available"""
+    data = parse(fixture, 1000)
+    assert data['pools']['gemini'] == dict(weekly_left=72.34, weekly_resets_at=1000+3*86400+2*3600+11*60, five_hour_left=100, five_hour_resets_at=None)
+    assert data['pools']['claude_gpt']['five_hour_resets_at'] is None
+    import pytest
+    with pytest.raises(ValueError):
+        parse(fixture.replace('Refreshes in 3d 2h 11m',''),1000)
+    with pytest.raises(ValueError):
+        parse(fixture.replace('100%', '99%'),1000)
+
+
+def native_receipt():
+    return dict(status='SUCCESS', num_turns=0,
+                usage=dict(input_tokens=0,output_tokens=0,thinking_tokens=0,cache_read_tokens=0,total_tokens=0),
+                command=dict(name='usage',data=dict(groups=[
+                    dict(name='Gemini Models',buckets=[
+                        dict(id='gemini-weekly',name='Weekly Limit Remaining',window='weekly',remaining_fraction=.723456789,reset_time='2030-01-02T12:00:00Z'),
+                        dict(id='gemini-5h',name='Five Hour Limit Remaining',window='5h',remaining_fraction=1,reset_time='2030-01-01T14:00:00Z')]),
+                    dict(name='Claude and GPT models',buckets=[
+                        dict(id='3p-weekly',name='Weekly Limit Remaining',window='weekly',remaining_fraction=.65212345,reset_time='2030-01-03T10:00:00Z'),
+                        dict(id='3p-5h',name='Five Hour Limit Remaining',window='5h',remaining_fraction=1)])])))
+
+
+def test_native_exact_values_and_null():
+    from tools.agy_usage_refresh import parse_native
+    data = parse_native(native_receipt(),1000)
+    p = data['pools']
+    assert p['gemini']['weekly_left'] == .723456789*100
+    assert p['gemini']['five_hour_left'] == 100
+    assert p['gemini']['five_hour_resets_at'] is not None
+    assert p['claude_gpt']['weekly_left'] == .65212345*100
+    assert p['claude_gpt']['five_hour_resets_at'] is None
+
+
+def test_native_rejects_inference_and_partial_data():
+    import pytest
+    from tools.agy_usage_refresh import parse_native
+    for change in ('tokens','turns','missing','duplicate','badreset'):
+        data=native_receipt()
+        if change=='tokens': data['usage']['input_tokens']=1
+        if change=='turns': data['num_turns']=1
+        buckets=data['command']['data']['groups'][0]['buckets']
+        if change=='missing': buckets.pop()
+        if change=='duplicate': buckets.append(buckets[0])
+        if change=='badreset': buckets[0]['reset_time']=None
+        with pytest.raises(ValueError): parse_native(data,1000)
+
+
+def test_native_atomic_refresh_preserves_previous_on_failure(tmp_path):
+    import subprocess
+    from unittest.mock import Mock
+    import pytest
+    from tools.agy_usage_refresh import refresh
+    run=Mock(return_value=subprocess.CompletedProcess([],0,json.dumps(native_receipt()),''))
+    assert refresh(tmp_path,run,1000)
+    run.assert_called_once_with(['agy','usage','--json'],check=True,capture_output=True,text=True,timeout=20)
+    path=tmp_path/'.hermes/state/agy-usage.json'
+    before=path.read_bytes()
+    assert json.loads(before)['set_at']==1000
+    run.return_value=subprocess.CompletedProcess([],0,'{"status":"SUCCESS"}','')
+    with pytest.raises(ValueError): refresh(tmp_path,run,1100)
+    assert path.read_bytes()==before
+    run.side_effect=subprocess.TimeoutExpired('agy',20)
+    with pytest.raises(subprocess.TimeoutExpired): refresh(tmp_path,run,1200)
+    assert path.read_bytes()==before
+
+
+def test_shell_capture_rejects_pane_argument(tmp_path, monkeypatch):
     import subprocess
     from pathlib import Path
-    fake = tmp_path / 'tmux'
-    log = tmp_path / 'calls'
-    fake.write_text('#!/bin/sh\nprintf "%s\\n" "$*" >> "$CALLS"\nprintf "working\\nesc to cancel\\n"\n')
-    fake.chmod(0o755)
-    monkeypatch.setenv('PATH', str(tmp_path) + os.pathsep + os.environ['PATH'])
-    monkeypatch.setenv('CALLS', str(log))
-    monkeypatch.setenv('BRAIN_AGY_TMUX_SESSION', 'demo-agy')
-    subprocess.run([str(Path(__file__).resolve().parents[1] / 'tools/agy_usage_capture.sh')], check=True)
-    assert log.read_text().splitlines() == ['capture-pane -p -t demo-agy']
+    monkeypatch.setenv('HOME', str(tmp_path))
+    script=str(Path(__file__).resolve().parents[1]/'tools/agy_usage_capture.sh')
+    assert subprocess.run([script,'--pane','%11']).returncode==2
+    assert not (tmp_path/'.hermes').exists()

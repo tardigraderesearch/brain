@@ -38,16 +38,27 @@ def parse(text, now):
             section = section.split(next_heading, 1)[0]
         pool = {}
         for key, title in (('weekly', 'Weekly Limit Remaining'), ('five_hour', 'Five Hour Limit Remaining')):
-            match = re.search(re.escape(title) + r'.*?(\d+(?:\.\d+)?)\s*%.*?Refreshes in\s+((?:\d+\s*[dhm]\s*)+)', section, re.I | re.S)
+            # Limit each match to its own window: missing weekly reset must
+            # never borrow the following five-hour window's reset.
+            window = re.split(r'Five Hour Limit Remaining', section, maxsplit=1, flags=re.I)[0] if key == 'weekly' else section
+            match = re.search(re.escape(title) + r'.*?(\d+(?:\.\d+)?)\s*%', window, re.I | re.S)
             if not match:
                 raise ValueError('missing ' + heading + ' ' + title)
             left = float(match.group(1))
             if not 0 <= left <= 100:
                 raise ValueError('invalid percentage')
-            delta = sum(int(n) * {'d': 86400, 'h': 3600, 'm': 60}[unit.lower()]
-                        for n, unit in re.findall(r'(\d+)\s*([dhm])', match.group(2), re.I))
+            tail = window[match.end():]
+            reset = re.search(r'Refreshes in\s+((?:\d+\s*[dhm]\s*)+)', tail, re.I)
+            if reset:
+                delta = sum(int(n) * {'d': 86400, 'h': 3600, 'm': 60}[unit.lower()]
+                            for n, unit in re.findall(r'(\d+)\s*([dhm])', reset.group(1), re.I))
+                resets_at = now + delta
+            elif left == 100 and re.search(r'Quota available', tail, re.I):
+                resets_at = None
+            else:
+                raise ValueError('missing reset for ' + heading + ' ' + title)
             pool[key + '_left'] = left
-            pool[key + '_resets_at'] = now + delta
+            pool[key + '_resets_at'] = resets_at
         pools[name] = pool
     return dict(set_at=now, pools=pools)
 

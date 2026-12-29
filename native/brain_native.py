@@ -94,6 +94,7 @@ def desktop(args):
     scene.lane_cords_enabled = hud.panels.get('lane_cords', True)
     scene.activity_mode = hud.activity_mode
     scene.galaxy_skin = hud.galaxy_skin
+    scene.labels_enabled = hud.labels_enabled
     scene.agents_per_temp = hud.agents_per_temp
     hud.sync_ring_temp(scene.ring_temp, scene.active_agent_count)
     scene.rotation_time = 0.
@@ -180,17 +181,19 @@ def desktop(args):
         if scene.data:
             vw, vh = viewport()
             map_labels.update(scene, camera, vw, vh, hud.pixel_ratio, time.monotonic(),
-                              scene_enabled and vw > 1, selected=state['selected'], origin=origin(), acked=hud.acked,
+                              scene_enabled and vw > 1 and hud.labels_enabled,
+                              selected=state['selected'], origin=origin(), acked=hud.acked,
                               text_scale=hud.font_size / 12.)
         ctx.viewport = (0, 0, fw, fh)
         ctx.enable_only(moderngl.BLEND)
         ctx.blend_func = moderngl.SRC_ALPHA, moderngl.ONE_MINUS_SRC_ALPHA
-        ox, oy = origin()
-        vw, vh = viewport()
-        sx, sy = fw / window.width, fh / max(1, window.height)
-        ctx.scissor = (int(ox * sx), int(oy * sy), int(vw * sx), int(vh * sy))
-        map_labels.draw()
-        ctx.scissor = None
+        if hud.labels_enabled:
+            ox, oy = origin()
+            vw, vh = viewport()
+            sx, sy = fw / window.width, fh / max(1, window.height)
+            ctx.scissor = (int(ox * sx), int(oy * sy), int(vw * sx), int(vh * sy))
+            map_labels.draw()
+            ctx.scissor = None
         ctx.viewport = (0, 0, fw, fh)
         hud_cache.draw((fw, fh), time.monotonic(),
                        lambda: hud.draw(window.width, window.height, state, state['selected']))
@@ -304,8 +307,9 @@ def desktop(args):
         x, y = local(x, y)
         index = pick_point(rotated(scene.layout.pos, scene.time, rotation_time=scene.rotation_time), matrix, vw, vh, x, y)
         if index is not None:
-            hud.tooltip = scene.data['nodes'][index]['id']
-            hover['node'] = hud.tooltip
+            node_id = scene.data['nodes'][index]['id']
+            hover['node'] = node_id
+            hud.tooltip = node_id if hud.labels_enabled else None
         _update_map_agent_hover(x, y, vw, vh)
         if hover['agent'] is None:
             clusters = scene.data['clusters']
@@ -407,6 +411,9 @@ def desktop(args):
             scene.galaxy_skin = hud.galaxy_skin
             hud._draw_at = hud_cache.updated = -float('inf')
             return
+        if item and item[0] == 'labels':
+            toggle_labels()
+            return
         if item and item[0] == 'retrieve':
             fit_camera()
             return
@@ -455,6 +462,12 @@ def desktop(args):
             hud.save_preferences()
             on_mouse_motion(x, y, 0, 0)
 
+    def toggle_labels():
+        hud.toggle_labels()
+        scene.labels_enabled = hud.labels_enabled
+        hud._draw_at = hud_cache.updated = -float('inf')
+        map_labels.updated = -float('inf')
+
     def toggle(name):
         hud.toggle_panel(name)
         scene.ring_enabled = hud.panels.get('ring', True)
@@ -480,6 +493,8 @@ def desktop(args):
             toggle('board')
         elif symbol == key.R:
             toggle('ring')
+        elif symbol == key.L:
+            toggle_labels()
         elif symbol == key.U:
             hud.toggle_unreal_pause()
             hud_cache.updated = -float('inf')

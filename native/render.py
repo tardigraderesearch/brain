@@ -162,20 +162,21 @@ class Renderer:
         file_vertex = vertex.replace('out vec4 tint;',
             'out vec4 tint; uniform float halo, skin_cord;')
         file_vertex = file_vertex[:file_vertex.index('                gl_PointSize')] + '''
+                float opacity = clamp((color.a - time) / 1800., 0., 1.);
                 float age = max(0., time - phase);
                 float recent = 1. - smoothstep(0., 1500., age);
                 if (skin_cord > .5) {
                     float core_size = clamp(size * 1.85 * zoom * (1. + .28 * recent), max(size_limits.x, 3.0), size_limits.y);
                     gl_PointSize = halo > .5 ? core_size * 2.9 + 10. * recent : core_size;
                     vec3 lum = mix(min(color.rgb * 1.08 + .05, vec3(1.)), min(color.rgb * 1.35 + .18, vec3(1.)), recent);
-                    tint = vec4(lum, color.a * (halo > .5 ? (.30 + .28 * recent) : .96));
+                    tint = vec4(lum, opacity * (halo > .5 ? (.30 + .28 * recent) : .96));
                 } else {
                     float core_size = clamp(size * zoom * (1. + .2 * recent), size_limits.x, size_limits.y);
                     gl_PointSize = halo > .5 ? core_size + 12. * recent : core_size;
                     float gray = dot(color.rgb, vec3(.299, .587, .114));
                     vec3 subdued = mix(vec3(gray), color.rgb, .90) * .82;
                     tint = vec4(mix(subdued, color.rgb * 1.25, recent),
-                                color.a * (halo > .5 ? .40 * recent : 1.));
+                                opacity * (halo > .5 ? .40 * recent : 1.));
                 }
             }'''
         self.points = ctx.program(vertex_shader=file_vertex, fragment_shader='''#version 330
@@ -383,6 +384,10 @@ class Renderer:
         self._node_data = np.zeros((len(nodes), 8), dtype='f4')
         self._base = np.asarray([colors[n['cluster']] for n in nodes], dtype='f4').reshape(-1, 3)
         self._cord_base = np.asarray([cord_colors[n['cluster']] for n in nodes], dtype='f4').reshape(-1, 3)
+        epoch = scene.epoch if getattr(scene, 'epoch', None) is not None else time.time()
+        self._node_expiry = np.asarray([1e9 if n.get('pinned') or n.get('last_touch') is None
+                                        else scene.time + n['last_touch'] + 7200 - epoch
+                                        for n in nodes], dtype='f4')
         self._node_clusters = [n['cluster'] for n in nodes]
         degs = np.asarray([max(0, int(n.get('deg', 0))) for n in nodes], dtype='f4')
         self._cord_sizes = (2.1 + np.minimum(2.2, np.log1p(degs) * 0.72)).astype('f4')
@@ -523,7 +528,7 @@ class Renderer:
             vertices = self._node_data
             vertices[:, :3] = scene.layout.pos
             vertices[:, 3:6] = self._cord_base if galaxy_skin == 'cord' else self._base
-            vertices[:, 6] = 1.
+            vertices[:, 6] = self._node_expiry
             vertices[:, 7] = self._cord_sizes if galaxy_skin == 'cord' else 2.
             phases = np.full(len(vertices), -10000., dtype='f4')
             for path, born in scene.last_edits.items():

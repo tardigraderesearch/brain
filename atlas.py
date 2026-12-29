@@ -15,7 +15,7 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
 
-from brain_config import HOME, PROJECTS, WORKTREES
+from brain_config import HOME, PROJECTS, WORKTREES, enabled
 SENSITIVE = re.compile(r'key|token|secret|password', re.I)
 
 def sanitize(text):
@@ -431,11 +431,26 @@ def relationships(graph):
             for a in matches:
                 graph['edges'].append(edge(a['id'],n['id'],'activity', evidence='thread/cwd match' if len(candidates)>1 else 'sole Codex process; inferred'))
 
+def antigravity_app(graph):
+    if not enabled("agy"):
+        return
+    from collectors.antigravity_app import collect
+    agents = [dict(id=n['id'], family='agy', pid=n['extra'].get('pid'), cwd=n.get('cwd'))
+              for n in graph['nodes'] if n['kind'] == 'antigravity']
+    for row in collect(HOME, '/proc', graph['ts'], agents):
+        graph['nodes'].append(node(row['id'], row['kind'], row['label'],
+                                   'active' if row['status'] == 'working' else 'idle',
+                                   started=row['started'], cwd=row.get('cwd') or '',
+                                   model=row.get('model')))
+        if row.get('parent'):
+            graph['edges'].append(edge(row['parent'], row['id'], 'spawned'))
+
+
 class CollectorTimeout(BaseException):
     pass
 
 
-COLLECTORS = [processes, tmux, coder_jobs, checkouts, kanban, hermes_log, codex_threads, relationships]
+COLLECTORS = [processes, antigravity_app, tmux, coder_jobs, checkouts, kanban, hermes_log, codex_threads, relationships]
 
 def build_graph(collectors=None, timeout=8):
     """Inject collectors(graph); isolate failures and enforce a per-source deadline.

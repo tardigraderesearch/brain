@@ -11,9 +11,11 @@ class MapLabels:
         self.labels = []
         self.signature = None
         self.updated = -float('inf')
+        self._active_count = 0
 
     def update(self, scene, camera, width, height, ratio, now, enabled=True, selected=None, origin=(0, 0), acked=(), text_scale=1.):
-        exceptions = self.exceptions(scene) if scene is not None and enabled else ()
+        active = bool(enabled) and (scene is None or bool(getattr(scene, 'labels_enabled', True)))
+        exceptions = self.exceptions(scene) if scene is not None and active else ()
         ring_enabled = bool(getattr(scene, 'ring_enabled', False)) if scene is not None else False
         ring_sig = (
             ring_enabled,
@@ -22,12 +24,12 @@ class MapLabels:
             scene.agent_ring.revision if ring_enabled and hasattr(scene, 'agent_ring') else 0,
         )
         # Selection or exception changes invalidate the retained labels immediately.
-        signature = (enabled, width, height, ratio, camera.distance, getattr(camera, 'fit_distance', None),
+        signature = (active, width, height, ratio, camera.distance, getattr(camera, 'fit_distance', None),
                      tuple(camera.target), selected, exceptions, tuple(origin), tuple(sorted(acked)), text_scale, ring_sig)
         if signature == self.signature and now - self.updated < .5:
             return False
         self.signature, self.updated = signature, now
-        rows = self.rows(scene, camera, width, height, ratio, selected, acked, text_scale) if enabled else []
+        rows = self.rows(scene, camera, width, height, ratio, selected, acked, text_scale) if active else []
         import pyglet
         ox, oy = origin
         normalized = []
@@ -48,6 +50,7 @@ class MapLabels:
                     setattr(label, attr, value)
         for label in self.labels[len(normalized):]:
             label.text = ''
+        self._active_count = len(normalized)
         return True
 
     @staticmethod
@@ -72,6 +75,8 @@ class MapLabels:
 
     @staticmethod
     def rows(scene, camera, width, height, ratio, selected=None, acked=(), text_scale=1.):
+        if not getattr(scene, 'labels_enabled', True):
+            return []
         from brain_native import rotated
         zoom = camera.zoom_factor
         # Pyglet uses logical coordinates; the framebuffer already applies ratio.
@@ -169,4 +174,5 @@ class MapLabels:
         return rows
 
     def draw(self):
-        self.batch.draw()
+        if getattr(self, '_active_count', len(self.labels)):
+            self.batch.draw()

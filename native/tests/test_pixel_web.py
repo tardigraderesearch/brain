@@ -483,3 +483,24 @@ def test_confirmed_built_history_keeps_source_age():
     scene.time = 20
     scene.update(dict(payload(), ts=4620, built=[built]))
     assert scene.last_edits == {'a': -600}
+
+
+def test_file_decay_runs_in_shader_without_topology_poll(gl):
+    frame = gl.simple_framebuffer((128, 128)); frame.use()
+    data = payload(); data['agents'] = []; data['ts'] = 10000
+    data['nodes'] = [dict(id='a', cluster='vault', deg=0, last_touch=4600)]
+    scene = Scene(); scene.update(data)
+    scene.layout.pos[:] = 0; scene.layout.settled = True
+    renderer, camera = Renderer(gl), Camera2D()
+    def brightness(t):
+        scene.time = t
+        renderer.draw(scene, camera, 128, 128)
+        frame.clear()
+        renderer.nodes.draw()
+        return np.frombuffer(frame.read(components=3), dtype=np.uint8).sum()
+    full = brightness(0)
+    vbo = renderer.nodes.buffer.read()
+    half = brightness(900)
+    gone = brightness(1800)
+    assert full > half > gone == 0
+    assert renderer.nodes.buffer.read() == vbo

@@ -77,7 +77,7 @@ def _payload(agents=None, events=None, ts=1720.0):
 
 def _top_bar_hits(hits):
     """Return top-bar interactive boxes, merging the two halves of agents_per_temp into one pill."""
-    kinds = {'retrieve', 'toggle', 'activity_mode', 'galaxy_skin', 'agents_per_temp'}
+    kinds = {'retrieve', 'toggle', 'activity_mode', 'galaxy_skin', 'labels', 'agents_per_temp'}
     out = []
     apt = [h for h in hits if h[4] == 'agents_per_temp']
     if apt:
@@ -112,10 +112,10 @@ def test_top_bar_text_height_scaling_and_no_overlap_at_1920_and_2560(tmp_path, m
         texts, _rects, hits = hud.layout(1920.0 / scale, 1080.0 / scale, 100.0)
         top_labels = [
             t for t in texts
-            if t[0] in ('Retrieve', 'Ring: on', 'Activity:', 'Shuttles', 'Galaxy:', 'Classic', 'Cord')
+            if t[0] in ('Retrieve', 'Ring: on', 'Activity:', 'Shuttles', 'Galaxy:', 'Classic', 'Cord', 'Labels:', 'On', 'Off')
             or t[0].startswith(('Agents per temp:', 'Temp:', 'Cords:', 'Lane cords:'))
         ]
-        assert len(top_labels) >= 10
+        assert len(top_labels) >= 13
         for label_text, _x, _y, sz, _color in top_labels:
             px_h = sz * scale
             assert px_h >= 22.0, f'{label_text!r} at font_size={font_size} was {px_h:.2f} px (< 22)'
@@ -151,14 +151,14 @@ def test_top_bar_text_height_scaling_and_no_overlap_at_1920_and_2560(tmp_path, m
 
                 # Collect ALL top-bar pill rects (including non-clickable Temp readout pill).
                 bar_hits = _top_bar_hits(hits)
-                assert len(bar_hits) == 10  # 11 controls minus the read-only Temp readout
+                assert len(bar_hits) == 11  # 12 controls minus the read-only Temp readout
                 pill_h = bar_hits[0][3] - bar_hits[0][1]
                 bar_rects = [
                     (rx, ry, rx + rw, ry + rh)
                     for rx, ry, rw, rh, _c in rects
                     if abs(rh - pill_h) < 1e-3 and ry >= my and ry + rh <= h + 1e-3
                 ]
-                assert len(bar_rects) == 11
+                assert len(bar_rects) == 12
 
                 # No two pills overlap, and every pill stays strictly inside the map viewport.
                 for i, box in enumerate(bar_rects):

@@ -30,6 +30,11 @@ def hermes_gateway_pids(root=Path('/proc'), home=None):
 
 def inventory(family, root=Path('/proc')):
     rows = []
+    try:
+        boot = next(float(line.split()[1]) for line in (root / 'stat').read_text().splitlines()
+                    if line.startswith('btime '))
+    except (OSError, ValueError, StopIteration):
+        boot = None
     for proc in root.glob('[0-9]*'):
         try:
             argv = [os.fsdecode(a) for a in (proc / 'cmdline').read_bytes().split(b'\0') if a]
@@ -84,7 +89,8 @@ def inventory(family, root=Path('/proc')):
                     parent = int((root / str(parent) / 'stat').read_text().rsplit(')', 1)[1].split()[1])
                 except (OSError, ValueError, IndexError):
                     break
-            rows.append(dict(wrapper=name in ('node', 'nodejs') and executable == 'codex.js', model=model, ancestors=ancestors, pid=int(proc.name), ppid=int((proc / 'stat').read_text().rsplit(')', 1)[1].split()[1]) if stat.exists() else None, cwd=cwd, files=files, sid=sid,
+            started = boot + float(stat.read_text().rsplit(')', 1)[1].split()[19]) / os.sysconf('SC_CLK_TCK') if boot is not None and stat.exists() else None
+            rows.append(dict(started=started, no_session_persistence=family == 'claude' and '--no-session-persistence' in argv, wrapper=name in ('node', 'nodejs') and executable == 'codex.js', model=model, ancestors=ancestors, pid=int(proc.name), ppid=int((proc / 'stat').read_text().rsplit(')', 1)[1].split()[1]) if stat.exists() else None, cwd=cwd, files=files, sid=sid,
                              telegram=any('plugin:telegram' in a for a in argv)))
         except (OSError, ValueError, IndexError):
             continue
@@ -105,7 +111,7 @@ def bind(processes, sessions):
                 continue
             candidates = [(key, s) for key, s in sessions.items() if key not in assigned and
                           ((s.get('path') in p['files'] or (p['sid'] and p['sid'] == s.get('sid')))
-                           if exact else ((not p['sid'] or not any(v.get('sid') == p['sid'] for v in sessions.values())) and s.get('cwd') == p['cwd']))]
+                           if exact else (not p.get('no_session_persistence') and (not p['sid'] or not any(v.get('sid') == p['sid'] for v in sessions.values())) and s.get('cwd') == p['cwd']))]
             if candidates:
                 key, _ = max(candidates, key=lambda pair: pair[1]['mtime'])
                 assigned[key] = p
@@ -125,4 +131,4 @@ def placeholders(processes, agents, family, now):
                            cwd=p['cwd'], pid=p['pid'], alive=True, parent=None,
                            state='waiting', status='idle', state_reason='no transcript yet',
                            task=None, model=p.get('model'), ancestors=p.get('ancestors', []), provider={'gpt': 'openai', 'claude': 'anthropic'}.get(family, family),
-                           started=now, elapsed_s=0, last_evidence=None))
+                           started=p.get('started') or now, elapsed_s=max(0, now - (p.get('started') or now)), last_evidence=None))

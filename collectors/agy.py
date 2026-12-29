@@ -207,7 +207,8 @@ class Collector:
                     title=clip(row.get('title'), 72) if isinstance(row.get('title'), str) else None,
                     workspaces=spaces, status=str(row.get('status') or ''),
                     idle=not row.get('not_fully_idle'), killed=bool(row.get('killed')),
-                    user_t=timestamp(row.get('last_user_input_time')))
+                    user_t=timestamp(row.get('last_user_input_time')),
+                    modified=timestamp(row.get('last_modified_time')))
         self.db_stamp = stamp
 
     def _meta(self, sid):
@@ -348,6 +349,16 @@ class Collector:
                 recent = [p for files in recent_streams for p in files]
                 if recent:
                     dirs.append((max(p.stat().st_mtime for p in recent), directory.name, recent_streams))
+            # Summary-only workers still have an identity, title and parent. A
+            # source timestamp ages them; the poll and live PID never refresh it.
+            selected = {sid for sid, meta in self.meta.items() if not meta['killed'] and
+                        ((meta.get('modified') or 0) >= self.cutoff or
+                         any(p.get('sid') == sid for p in processes))}
+            for sid in sorted(selected):
+                meta = self._meta(sid)
+                stamp = meta.get('modified') or meta.get('user_t')
+                if stamp is not None and not any(item[1] == sid for item in dirs):
+                    dirs.append((stamp, sid, []))
             active = {str(p) for _, _, streams in dirs for files in streams for p in files}
             self.offsets = {key: tail for key, tail in self.offsets.items() if key in active}
             self.pending = {key: value for key, value in self.pending.items() if key in active}
@@ -408,15 +419,16 @@ class Collector:
                     status='idle', target=None, last_tool=None, _last=mtime, _first=mtime,
                     _cwd=None, _action=None, _waiting=False))
                 a['_mtime'] = mtime
-            for aid in [aid for aid, a in self.agents.items() if now - a['_last'] > 1800 and not any(p.get('sid') == aid[4:] for p in processes) and not (processes and 'RUNNING' in self._meta(aid[4:])['status'])]:
+                a['_last'] = max(a['_last'], mtime)
+            for aid in [aid for aid, a in self.agents.items() if now - a['_last'] >= 7200 and not any(p.get('sid') == aid[4:] for p in processes) and not (processes and 'RUNNING' in self._meta(aid[4:])['status'])]:
                 del self.agents[aid]
             sessions = {key: dict(sid=key[4:], cwd=next((p['cwd'] for p in processes if p['cwd'] in self._meta(key[4:])['workspaces']), self._cwd(agent, self._meta(key[4:]))), path=str(self.root / 'brain' / key[4:] / '.system_generated/logs/transcript.jsonl'), mtime=agent.get('_mtime', agent['_last'])) for key, agent in self.agents.items()}
             bindings = bind(processes, sessions)
             for aid, a in self.agents.items():
-                if now - a['_last'] >= 1800 and not any(p.get('sid') == aid[4:] for p in processes) and not (processes and 'RUNNING' in self._meta(aid[4:])['status']):
+                if now - a['_last'] >= 7200 and not any(p.get('sid') == aid[4:] for p in processes) and not (processes and 'RUNNING' in self._meta(aid[4:])['status']):
                     continue
                 meta = self._meta(aid[4:])
-                a['label'] = meta['name'] or 'Antigravity'
+                a['label'] = meta['name'] or meta['title'] or 'Antigravity'
                 if TMUX_SESSION and not meta['name'] and not meta['parent']:
                     matched = False
                     if processes:
@@ -455,7 +467,7 @@ class Collector:
                 row.update(session_started=a['_first'], task=meta['title'], cwd=self._cwd(a, meta), branch=None, action=action,
                            task_started=user_t or a['_first'], task_clock='task',
                            last_evidence=a['_last'], transcript_mtime=a.get('_mtime', a['_last']), state=state, state_reason=reason, needs_you=False,
-                           alive=aid in bindings and not meta['killed'], pid=bindings[aid]['pid'] if aid in bindings else None,
+                           alive=not meta['killed'] and (aid in bindings or bool(meta.get('modified') and now - meta['modified'] < 7200)), pid=bindings[aid]['pid'] if aid in bindings else None,
                            ancestors=bindings[aid].get('ancestors', []) if aid in bindings else [],
                            provider=meta.get('provider') or 'google', model=(bindings[aid].get('model') if aid in bindings else None) or meta.get('model'))
                 if aid in bindings:
@@ -464,4 +476,9 @@ class Collector:
             placeholders(processes, result['agents'], 'agy', now)
         except Exception as exc:
             result['errors'].append({'collector': 'agy', 'error': type(exc).__name__})
+        try:
+            from .antigravity_app import collect
+            result['agents'].extend(collect(self.home, self.proc, now, result['agents']))
+        except (OSError, sqlite3.Error) as exc:
+            result['errors'].append({'collector': 'antigravity_app', 'error': type(exc).__name__})
         return result

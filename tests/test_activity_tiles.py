@@ -48,7 +48,8 @@ def test_cached_graph_available_before_poll(tmp_path):
     graph = dict(nodes=[dict(id='/a', cluster='a')], clusters=[dict(id='a')], links=[])
     cache.write_text(json.dumps(graph))
     b = Brain({}, Mock(), graph_cache=cache)
-    assert json.loads(b.snapshot)['nodes'] == graph['nodes']
+    assert json.loads(b.snapshot)['nodes'] == []
+    assert json.loads(b.snapshot)['clusters'] == graph['clusters']
 
 
 def test_needs_you_payload_uses_mission():
